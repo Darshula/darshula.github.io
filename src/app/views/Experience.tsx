@@ -1,13 +1,13 @@
 import { StickySectionIdentifier } from "./Navbar";
-import EmploymentCard from "../components/ExperienceCard";
+import ExperienceCard from "../components/ExperienceCard";
 
-export default function Employment() {
+export default function Experience() {
     return (
-        <section id="employment" className="mb-16 scroll-mt-16 md:mb-24 lg:mb-36 lg:scroll-mt-24">
-            <StickySectionIdentifier sectionName="Employment" />
+        <section id="experience" className="mb-16 scroll-mt-16 md:mb-24 lg:mb-36 lg:scroll-mt-24">
+            <StickySectionIdentifier sectionName="experience" />
             <ul className="group/list">
-                <li className="mb-12"><EmploymentCard name="aicte" /></li>
-                <li className="mb-12"><EmploymentCard name="ybifoundation" /></li>
+                <li className="mb-12"><ExperienceCard name="aicte" /></li>
+                <li className="mb-12"><ExperienceCard name="ybifoundation" /></li>
             </ul>
         </section>
     );
