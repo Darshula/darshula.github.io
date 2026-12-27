@@ -2,14 +2,6 @@
 
 import { useEffect, useState } from "react";
 import type { CSSProperties } from "react";
-import CaretWriter from "../components/CaretWriter";
-
-const roleTitles = [
-    "Software Engineer",
-    "Full-Stack Developer",
-    "AI/ML Engineer",
-    "Cloud & Systems Engineer",
-];
 
 const navigationSections = [
     { id: "about", label: "About" },
@@ -51,8 +43,7 @@ export default function Navbar() {
         <header className="lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:w-[48%] lg:flex-col lg:justify-between lg:py-24">
             <div>
                 <h1 className="text-5xl font-bold tracking-tight mb-4">Tanmay Kulkarni</h1>
-                <CaretWriter strings={roleTitles} delay={1000} style={style} />
-
+                <p style={style}>Software Engineer</p>
                 <p className="tracking-tight mt-6 mr-24">Passionate about building polished, thoughtful, and intuitive software that leaves a mark.</p>
 
                 <nav aria-label="Section navigation" className="nav hidden lg:block">
