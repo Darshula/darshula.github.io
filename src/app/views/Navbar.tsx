@@ -44,7 +44,7 @@ export default function Navbar() {
             <div>
                 <h1 className="text-5xl font-bold tracking-tight mb-4">Tanmay Kulkarni</h1>
                 <p style={style}>Software Engineer</p>
-                <p className="tracking-tight mt-6 mr-24">Passionate about building polished, thoughtful, and intuitive software that leaves a mark.</p>
+                <p className="tracking-tight mt-6 mr-24">I build software across the stack, from user-facing applications and backend systems to cloud infrastructure and applied AI.</p>
 
                 <nav aria-label="Section navigation" className="nav hidden lg:block">
                     <ul className="mt-24 w-max">
