@@ -1,35 +1,35 @@
-"use client"
+"use client";
 
-import React from "react";
-
-function GradientPosition() {
-    const [mousePosition, setMousePosition] = React.useState({ x: 0, y: 0 });
-    React.useEffect(() => {
-        const updateMousePosition = (ev: { clientX: number; clientY: number; }) => {
-            setMousePosition({ x: ev.clientX, y: ev.clientY });
-        };
-        window.addEventListener("mousemove", updateMousePosition);
-        return () => {
-            window.removeEventListener("mousemove", updateMousePosition);
-        };
-    }, []);
-    return (mousePosition);
-};
-
+import { useEffect, useState } from "react";
 
 type GradientBackProps = {
-    className: string
+    className: string;
 };
 
-function GradientBack({ className }: GradientBackProps) {
+type PointerPosition = {
+    x: number;
+    y: number;
+};
+
+export default function GradientBack({ className }: GradientBackProps) {
+    const [pointerPosition, setPointerPosition] = useState<PointerPosition>({ x: 0, y: 0 });
+
+    useEffect(() => {
+        const updatePointerPosition = (event: PointerEvent) => {
+            setPointerPosition({ x: event.clientX, y: event.clientY });
+        };
+
+        window.addEventListener("pointermove", updatePointerPosition, { passive: true });
+        return () => window.removeEventListener("pointermove", updatePointerPosition);
+    }, []);
+
     return (
         <div
+            aria-hidden="true"
             style={{
-                backgroundImage: `radial-gradient(circle at ${GradientPosition().x}px ${GradientPosition().y}px, rgba(29, 78, 216, 0.15), transparent 80% )`
+                backgroundImage: `radial-gradient(circle at ${pointerPosition.x}px ${pointerPosition.y}px, rgba(29, 78, 216, 0.15), transparent 80%)`,
             }}
-            className={"z-[-10] s-full inset-0 fixed" + " " + className}>
-        </div>
+            className={`z-[-10] s-full inset-0 fixed ${className}`}
+        />
     );
-};
-
-export default GradientBack;
+}
