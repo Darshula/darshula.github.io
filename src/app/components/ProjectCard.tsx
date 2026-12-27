@@ -1,56 +1,55 @@
 import { promises as fs } from "fs";
+import { join } from "path";
 import Image from "next/image";
 
+import CardSurface from "./CardSurface";
 import LinkIndicator from "./LinkIndicator";
-import DynamicBackground from "./DynamicBackground";
+import TagList from "./TagList";
 
-type ProjectDataModel = {
-    name: string,
-    description: string,
-    imageLink: string,
-    link: string,
-    tags: Array<string>
+type ProjectData = {
+    name: string;
+    description: string;
+    imageLink: string;
+    link: string;
+    tags: string[];
 };
 
 type ProjectCardProps = {
-    name: string
+    name: string;
 };
 
 export default async function ProjectCard({ name }: ProjectCardProps) {
-    const projectData: ProjectDataModel = JSON.parse(await fs.readFile(process.cwd() + `/src/app/data/${name}.json`, "utf8"));
-    let key = 0;
+    const filePath = join(process.cwd(), "src/app/data", `${name}.json`);
+    const projectData: ProjectData = JSON.parse(await fs.readFile(filePath, "utf8"));
+
     return (
-        <div className="group relative mb-12 hover:!opacity-100 group-hover/list:opacity-50 transition-all">
-            <a className="s-full" href={projectData.link} target="_blank" rel="noreferrer noopener">
-                <div className="p-4">
-                    <DynamicBackground />
-                    <div className="grid grid-cols-8 gap-8 md:gap-4">
-                        <div className="col-span-2 relative mt-1" style={{ height: 'fit-content' }}>
-                            <DynamicBackground />
-                            <Image
-                                className="group group-hover:border-slate-600 border-2 border-solid border-slate-900 rounded-sm"
-                                src={projectData.imageLink}
-                                alt={projectData.name}
-                                width={1280}
-                                height={1280}
-                            />
-                        </div>
-                        <div className="col-span-6">
-                            <h3>{projectData.name}<LinkIndicator /></h3>
-                            <p className="text-sm leading-normal">{projectData.description}</p>
-                            <ul className="mt-2 flex flex-wrap">
-                                {projectData.tags.map((tag) =>
-                                    <li className="mr-1.5 mt-2" key={key++}>
-                                        <div className="flex items-center rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium leading-5 text-teal-300">
-                                            {tag}
-                                        </div>
-                                    </li>
-                                )}
-                            </ul>
-                        </div>
+        <CardSurface>
+            <a
+                className="block"
+                href={projectData.link}
+                target="_blank"
+                rel="noreferrer noopener"
+            >
+                <div className="grid grid-cols-8 gap-8 md:gap-4">
+                    <div className="relative col-span-2 mt-1 h-fit">
+                        <Image
+                            className="rounded-sm border-2 border-solid border-slate-900 group-hover:border-slate-600"
+                            src={projectData.imageLink}
+                            alt={projectData.name}
+                            width={1280}
+                            height={1280}
+                        />
+                    </div>
+                    <div className="col-span-6">
+                        <h3>
+                            {projectData.name}
+                            <LinkIndicator />
+                        </h3>
+                        <p className="text-sm leading-normal">{projectData.description}</p>
+                        <TagList tags={projectData.tags} />
                     </div>
                 </div>
             </a>
-        </div>
+        </CardSurface>
     );
 }

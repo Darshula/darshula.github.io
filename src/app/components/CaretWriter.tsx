@@ -1,17 +1,17 @@
-"use client"
+"use client";
 
 import { CSSProperties } from "react";
 import { TypeAnimation } from "react-type-animation";
 
 type CaretWriterProps = {
-    strings: string[], delay: number, style?: CSSProperties
+    strings: string[];
+    delay: number;
+    style?: CSSProperties;
 };
 
-function CaretWriter({ strings, delay, style }: CaretWriterProps) {
-    const sequence: Array<string | number> = [];
-    for (let i = 0; i < strings.length; ++i) {
-        sequence.push(strings[i], delay);
-    }
+export default function CaretWriter({ strings, delay, style }: CaretWriterProps) {
+    const sequence = strings.flatMap((string) => [string, delay]);
+
     return (
         <TypeAnimation
             sequence={sequence}
@@ -21,6 +21,4 @@ function CaretWriter({ strings, delay, style }: CaretWriterProps) {
             repeat={Infinity}
         />
     );
-};
-
-export default CaretWriter;
+}

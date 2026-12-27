@@ -1,45 +1,38 @@
 import { promises as fs } from "fs";
+import { join } from "path";
 
-import DynamicBackground from "./DynamicBackground";
+import CardSurface from "./CardSurface";
+import TagList from "./TagList";
 
-type ExperienceDataModel = {
-    name: string,
-    description: string,
-    duration: string,
-    tags: Array<string>
+type ExperienceData = {
+    name: string;
+    description: string;
+    duration: string;
+    tags: string[];
 };
 
 type ExperienceCardProps = {
-    name: string
+    name: string;
 };
 
 export default async function ExperienceCard({ name }: ExperienceCardProps) {
-    const experienceData: ExperienceDataModel = JSON.parse(await fs.readFile(process.cwd() + `/src/app/data/${name}.json`, "utf8"));
-    let key = 0;
-    return (
-        <div className="group relative mb-12 hover:!opacity-100 group-hover/list:opacity-50 transition-all">
-                <div className="p-4">
-                    <DynamicBackground />
-                    <div className="grid grid-cols-8 gap-8 md:gap-4">
-                        <div className="col-span-2 relative">
-                        <p className="text-xs leading-normal font-bold tracking-widest uppercase mt-1">{experienceData.duration}</p>
+    const filePath = join(process.cwd(), "src/app/data", `${name}.json`);
+    const experienceData: ExperienceData = JSON.parse(await fs.readFile(filePath, "utf8"));
 
-                        </div>
-                        <div className="col-span-6">
-                            <h3>{experienceData.name}</h3>
-                            <p className="text-sm leading-normal">{experienceData.description}</p>
-                            <ul className="mt-2 flex flex-wrap">
-                                {experienceData.tags.map((tag) =>
-                                    <li className="mr-1.5 mt-2" key={key++}>
-                                        <div className="flex items-center rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium leading-5 text-teal-300">
-                                            {tag}
-                                        </div>
-                                    </li>
-                                )}
-                            </ul>
-                        </div>
-                    </div>
+    return (
+        <CardSurface>
+            <div className="grid grid-cols-8 gap-8 md:gap-4">
+                <div className="relative col-span-2">
+                    <p className="mt-1 text-xs font-bold uppercase leading-normal tracking-widest">
+                        {experienceData.duration}
+                    </p>
                 </div>
-        </div>
+                <div className="col-span-6">
+                    <h3>{experienceData.name}</h3>
+                    <p className="text-sm leading-normal">{experienceData.description}</p>
+                    <TagList tags={experienceData.tags} />
+                </div>
+            </div>
+        </CardSurface>
     );
 }

@@ -23,7 +23,7 @@ export const metadata: Metadata = {
                 href: "favicon-dark.svg",
             },
         ],
-    }
+    },
 };
 
 export default function RootLayout({
@@ -33,7 +33,9 @@ export default function RootLayout({
 }>) {
     return (
         <html lang="en" className="scroll-smooth">
-            <body className={`${interSans.variable} antialiased font-[family-name:var(--font-inter-sans)]`}>
+            <body
+                className={`${interSans.variable} antialiased font-[family-name:var(--font-inter-sans)]`}
+            >
                 {children}
             </body>
         </html>

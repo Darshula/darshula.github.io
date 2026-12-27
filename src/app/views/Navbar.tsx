@@ -1,18 +1,30 @@
-"use client"
+"use client";
 
-import React, { useEffect, useState, CSSProperties } from "react";
+import { useEffect, useState } from "react";
+import type { CSSProperties } from "react";
 import CaretWriter from "../components/CaretWriter";
 
+const roleTitles = [
+    "Software Developer",
+    "Full-Stack Developer",
+    "Machine Learning Engineer",
+    "Data Scientist",
+];
+
+const navigationSections = [
+    { id: "about", label: "About" },
+    { id: "projects", label: "Projects" },
+    { id: "experience", label: "Experience" },
+];
+
 export default function Navbar() {
-    const strings = ["Software Developer", "Full-Stack Developer", "Machine Learning Engineer", "Data Scientist"];
     const style: CSSProperties = {
-        fontSize: "var(--text-4xl)", lineHeight: "var(--tw-leading, var(--text-4xl--line-height)", letterSpacing: "var(--tracking-tight)"
+        fontSize: "var(--text-4xl)",
+        lineHeight: "var(--tw-leading, var(--text-4xl--line-height)",
+        letterSpacing: "var(--tracking-tight)",
     };
 
     const [currentSection, setCurrentSection] = useState("about");
-    const nav_divider_active: string = "w-16 !bg-slate-200";
-    const nav_text_active: string = "!text-slate-200";
-
     useEffect(() => {
         const sections = document.querySelectorAll("section");
         const options = {
@@ -27,13 +39,11 @@ export default function Navbar() {
                 }
             });
         }, options);
-        sections.forEach(section => {
+        sections.forEach((section) => {
             observer.observe(section);
         });
         return () => {
-            sections.forEach(section => {
-                observer.unobserve(section);
-            });
+            observer.disconnect();
         };
     }, []);
 
@@ -41,33 +51,32 @@ export default function Navbar() {
         <header className="lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:w-[48%] lg:flex-col lg:justify-between lg:py-24">
             <div>
                 <h1 className="text-5xl font-bold tracking-tight mb-4">Tanmay Kulkarni</h1>
-                <CaretWriter strings={strings} delay={1000} style={style} />
+                <CaretWriter strings={roleTitles} delay={1000} style={style} />
 
                 <p className="tracking-tight mt-6 mr-24">Passionate about building polished, thoughtful, and intuitive software that leaves a mark.</p>
 
-                <nav className="nav hidden lg:block">
+                <nav aria-label="Section navigation" className="nav hidden lg:block">
                     <ul className="mt-24 w-max">
-                        <li>
-                            <a className="group group/active py-3" href="#about">
-                                <span className={`mr-4 h-px w-8 bg-slate-600 transition-all group-hover:w-16 group-hover:bg-slate-200 group-focus-visible:w-16 group-focus-visible:bg-slate-200 ${currentSection === "about" ? nav_divider_active : ""}`}></span>
-                                <span className={`text-xs font-bold tracking-widest text-slate-500 group-hover:text-slate-200 group-focus-visible:text-slate-200 ${currentSection === "about" ? nav_text_active : ""}`}>About</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a className="group py-3" href="#projects">
-                                <span className={`mr-4 h-px w-8 bg-slate-600 transition-all group-hover:w-16 group-hover:bg-slate-200 group-focus-visible:w-16 group-focus-visible:bg-slate-200 ${currentSection === "projects" ? nav_divider_active : ""}`}></span>
-                                <span className={`text-xs font-bold tracking-widest text-slate-500 group-hover:text-slate-200 group-focus-visible:text-slate-200 ${currentSection === "projects" ? nav_text_active : ""}`}>Projects</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a className="group group/active py-3" href="#experience">
-                                <span className={`mr-4 h-px w-8 bg-slate-600 transition-all group-hover:w-16 group-hover:bg-slate-200 group-focus-visible:w-16 group-focus-visible:bg-slate-200 ${currentSection === "experience" ? nav_divider_active : ""}`}></span>
-                                <span className={`text-xs font-bold tracking-widest text-slate-500 group-hover:text-slate-200 group-focus-visible:text-slate-200 ${currentSection === "experience" ? nav_text_active : ""}`}>Experience</span>
-                            </a>
-                        </li>
+                        {navigationSections.map(({ id, label }) => (
+                            <li key={id}>
+                                <a
+                                    aria-current={currentSection === id ? "location" : undefined}
+                                    className="group py-3"
+                                    href={`#${id}`}
+                                >
+                                    <span
+                                        className={`mr-4 h-px w-8 bg-slate-600 transition-all group-hover:w-16 group-hover:bg-slate-200 group-focus-visible:w-16 group-focus-visible:bg-slate-200 ${currentSection === id ? "w-16 !bg-slate-200" : ""}`}
+                                    />
+                                    <span
+                                        className={`text-xs font-bold tracking-widest text-slate-500 group-hover:text-slate-200 group-focus-visible:text-slate-200 ${currentSection === id ? "!text-slate-200" : ""}`}
+                                    >
+                                        {label}
+                                    </span>
+                                </a>
+                            </li>
+                        ))}
                     </ul>
                 </nav>
-
             </div>
             <ul id="links" className="flex ml-1 mt-8 items-center">
                 <li>

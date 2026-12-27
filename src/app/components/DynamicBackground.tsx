@@ -1,7 +1,5 @@
 export default function DynamicBackground() {
     return (
-        <div
-            className="z-[-1] s-full inset-0 absolute rounded group-hover:bg-slate-400 opacity-10"
-        />
+        <div className="absolute inset-0 z-[-1] s-full rounded opacity-10 group-hover:bg-slate-400" />
     );
 }
