@@ -5,10 +5,10 @@ import type { CSSProperties } from "react";
 import CaretWriter from "../components/CaretWriter";
 
 const roleTitles = [
-    "Software Developer",
+    "Software Engineer",
     "Full-Stack Developer",
-    "Machine Learning Engineer",
-    "Data Scientist",
+    "AI/ML Engineer",
+    "Cloud & Systems Engineer",
 ];
 
 const navigationSections = [
