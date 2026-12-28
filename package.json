@@ -9,8 +9,8 @@
     "start": "next start",
     "lint": "eslint src",
     "lint:fix": "eslint src --fix",
-    "format": "prettier --write \"src/**/*.{ts,tsx,css}\"",
-    "format:check": "prettier --check \"src/**/*.{ts,tsx,css}\"",
+    "format": "prettier --write \"src/**/*.{ts,tsx,css,json}\" \"*.config.mjs\" \"next.config.ts\" \"package.json\" \"tsconfig.json\"",
+    "format:check": "prettier --check \"src/**/*.{ts,tsx,css,json}\" \"*.config.mjs\" \"next.config.ts\" \"package.json\" \"tsconfig.json\"",
     "deploy": "npm run build && touch ./out/.nojekyll && gh-pages -d out -t true"
   },
   "dependencies": {
