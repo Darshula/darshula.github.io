@@ -6,8 +6,8 @@ export default function Attribution() {
         <a href="https://brittanychiang.com">Brittany Chiang</a>. Built with{" "}
         <a href="https://nextjs.org">Next.js</a> and{" "}
         <a href="https://tailwindcss.com">Tailwind CSS</a>, deployed on{" "}
-        <a href="https://pages.github.com">GitHub Pages</a>. All text is set in the{" "}
-        <a href="https://rsms.me/inter/">Inter</a> typeface.
+        <a href="https://pages.github.com">GitHub Pages</a>. All text is set in
+        the <a href="https://rsms.me/inter/">Inter</a> typeface.
       </p>
     </footer>
   );
