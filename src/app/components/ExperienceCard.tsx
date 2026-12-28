@@ -1,6 +1,11 @@
 import { promises as fs } from "fs";
 import { join } from "path";
 
+import {
+  bodyTextClassName,
+  cardContentColumnClassName,
+  cardGridClassName,
+} from "../styles/classNames";
 import CardSurface from "./CardSurface";
 import TagList from "./TagList";
 
@@ -23,15 +28,15 @@ export default async function ExperienceCard({ name }: ExperienceCardProps) {
 
   return (
     <CardSurface>
-      <div className="grid grid-cols-8 gap-8 md:gap-4">
+      <div className={cardGridClassName}>
         <div className="relative col-span-2">
           <p className="mt-1 text-xs leading-normal font-bold tracking-widest uppercase">
             {experienceData.duration}
           </p>
         </div>
-        <div className="col-span-6">
+        <div className={cardContentColumnClassName}>
           <h3>{experienceData.name}</h3>
-          <p className="text-sm leading-normal">{experienceData.description}</p>
+          <p className={bodyTextClassName}>{experienceData.description}</p>
           <TagList tags={experienceData.tags} />
         </div>
       </div>

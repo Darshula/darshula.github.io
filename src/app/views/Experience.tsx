@@ -1,18 +1,20 @@
 import ExperienceCard from "../components/ExperienceCard";
+import {
+  cardSpacingClassName,
+  sectionListClassName,
+  sectionSpacingClassName,
+} from "../styles/classNames";
 import { StickySectionIdentifier } from "./Navbar";
 
 const experiences = ["aicte", "ybifoundation"];
 
 export default function Experience() {
   return (
-    <section
-      id="experience"
-      className="mb-16 scroll-mt-16 md:mb-24 lg:mb-36 lg:scroll-mt-24"
-    >
+    <section id="experience" className={sectionSpacingClassName}>
       <StickySectionIdentifier sectionName="experience" />
-      <ul className="group/list">
+      <ul className={sectionListClassName}>
         {experiences.map((name) => (
-          <li className="mb-12" key={name}>
+          <li className={cardSpacingClassName} key={name}>
             <ExperienceCard name={name} />
           </li>
         ))}
