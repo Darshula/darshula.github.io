@@ -4,9 +4,17 @@ on:
   workflow_run:
     workflows: ["Build and publish tagged static site"]
     types: [completed]
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Release tag to deploy
+        required: true
+        type: string
 
 permissions:
-  contents: write
+  contents: read
+  pages: write
+  id-token: write
 
 concurrency:
   group: gh-pages
@@ -14,23 +22,27 @@ concurrency:
 
 jobs:
   deploy:
-    if: github.event.workflow_run.conclusion == 'success'
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v7.0.1
       - name: Download and extract release artifact
         env:
           GH_TOKEN: ${{ github.token }}
-          RELEASE_TAG: ${{ github.event.workflow_run.head_branch }}
+          RELEASE_TAG: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_branch || inputs.release_tag }}
         run: |
           archive_name="${GITHUB_REPOSITORY##*/}-${RELEASE_TAG}.zip"
           mkdir ./release-artifact ./gh-pages-site
           gh release download "$RELEASE_TAG" --pattern "$archive_name" --dir ./release-artifact
           unzip -q "./release-artifact/${archive_name}" -d ./gh-pages-site
-      - name: Publish release artifact to gh-pages
-        uses: peaceiris/actions-gh-pages@v4.1.0
+      - name: Upload release artifact to Pages
+        uses: actions/upload-pages-artifact@v5.0.1
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./gh-pages-site
-          publish_branch: gh-pages
+          path: ./gh-pages-site
+      - name: Deploy release artifact to Pages
+        id: deployment
+        uses: actions/deploy-pages@v5.0.1
