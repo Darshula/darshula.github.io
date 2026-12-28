@@ -18,33 +18,63 @@ const navigationSections = [
 ] as const;
 
 type SectionId = (typeof navigationSections)[number]["id"];
+type NavigationLinkProps = {
+  id: SectionId;
+  label: string;
+  isActive: boolean;
+};
+type StickySectionIdentifierProps = {
+  sectionName: string;
+  headingId: string;
+};
+
+const navigationLinkClassName = "group py-3";
+const navigationIndicatorClassName =
+  "mr-4 h-px w-8 bg-slate-600 transition-all group-hover:w-16 group-hover:bg-slate-200 group-focus-visible:w-16 group-focus-visible:bg-slate-200";
+const navigationLabelClassName =
+  "text-xs font-bold tracking-widest text-slate-500 group-hover:text-slate-200 group-focus-visible:text-slate-200";
 
 export default function Navbar() {
   const [currentSection, setCurrentSection] = useState<SectionId>("about");
   useEffect(() => {
-    const sectionHeadings = navigationSections
-      .map(({ id }) => document.getElementById(`${id}-heading`))
-      .filter((heading): heading is HTMLElement => heading !== null);
-    const options = {
-      root: null,
-      rootMargin: "0px",
-      threshold: 0.5,
-    };
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          const section = navigationSections.find(
-            ({ id }) => `${id}-heading` === entry.target.id,
-          );
-          if (section) {
-            setCurrentSection(section.id);
-          }
+    let animationFrame: number | null = null;
+
+    const updateCurrentSection = () => {
+      const activationLine = window.innerHeight * 0.4;
+      let activeSection: SectionId = navigationSections[0].id;
+
+      for (const { id } of navigationSections) {
+        const section = document.getElementById(id);
+        if (!section || section.getBoundingClientRect().top > activationLine) {
+          break;
         }
+        activeSection = id;
+      }
+
+      setCurrentSection(activeSection);
+    };
+
+    const scheduleUpdate = () => {
+      if (animationFrame !== null) {
+        return;
+      }
+
+      animationFrame = window.requestAnimationFrame(() => {
+        animationFrame = null;
+        updateCurrentSection();
       });
-    }, options);
-    sectionHeadings.forEach((heading) => observer.observe(heading));
+    };
+
+    scheduleUpdate();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+
     return () => {
-      observer.disconnect();
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+      if (animationFrame !== null) {
+        window.cancelAnimationFrame(animationFrame);
+      }
     };
   }, []);
 
@@ -67,20 +97,11 @@ export default function Navbar() {
           <ul className="mt-24 w-max">
             {navigationSections.map(({ id, label }) => (
               <li key={id}>
-                <a
-                  aria-current={currentSection === id ? "location" : undefined}
-                  className="group py-3"
-                  href={`#${id}`}
-                >
-                  <span
-                    className={`mr-4 h-px w-8 bg-slate-600 transition-all group-hover:w-16 group-hover:bg-slate-200 group-focus-visible:w-16 group-focus-visible:bg-slate-200 ${currentSection === id ? "w-16 !bg-slate-200" : ""}`}
-                  />
-                  <span
-                    className={`text-xs font-bold tracking-widest text-slate-500 group-hover:text-slate-200 group-focus-visible:text-slate-200 ${currentSection === id ? "!text-slate-200" : ""}`}
-                  >
-                    {label}
-                  </span>
-                </a>
+                <NavigationLink
+                  id={id}
+                  label={label}
+                  isActive={currentSection === id}
+                />
               </li>
             ))}
           </ul>
@@ -132,10 +153,25 @@ export default function Navbar() {
   );
 }
 
-type StickySectionIdentifierProps = {
-  sectionName: string;
-  headingId: string;
-};
+function NavigationLink({ id, label, isActive }: NavigationLinkProps) {
+  return (
+    <a
+      aria-current={isActive ? "location" : undefined}
+      className={navigationLinkClassName}
+      href={`#${id}`}
+    >
+      <span
+        className={`${navigationIndicatorClassName} ${isActive ? "w-16 !bg-slate-200" : ""}`}
+      />
+      <span
+        className={`${navigationLabelClassName} ${isActive ? "!text-slate-200" : ""}`}
+      >
+        {label}
+      </span>
+    </a>
+  );
+}
+
 export function StickySectionIdentifier({
   sectionName,
   headingId,
