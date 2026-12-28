@@ -6,12 +6,10 @@
     "dev": "next dev",
     "prebuild": "next telemetry disable",
     "build": "next build",
-    "start": "next start",
-    "lint": "eslint src",
-    "lint:fix": "eslint src --fix",
-    "format": "prettier --write \"src/**/*.{ts,tsx,css,json}\" \"*.config.mjs\" \"next.config.ts\" \"package.json\" \"tsconfig.json\"",
-    "format:check": "prettier --check \"src/**/*.{ts,tsx,css,json}\" \"*.config.mjs\" \"next.config.ts\" \"package.json\" \"tsconfig.json\"",
-    "deploy": "npm run build && touch ./out/.nojekyll && gh-pages -d out -t true"
+    "lint": "eslint src next.config.ts eslint.config.mjs postcss.config.mjs",
+    "lint:fix": "eslint src next.config.ts eslint.config.mjs postcss.config.mjs --fix",
+    "format": "prettier --write \"src/**/*.{ts,tsx,css,json}\" \"*.config.mjs\" \"next.config.ts\" \"package.json\" \"tsconfig.json\" \"AGENTS.md\" \"CODE_QUALITY_SUGGESTIONS.md\" \".github/workflows/*.yml\"",
+    "format:check": "prettier --check \"src/**/*.{ts,tsx,css,json}\" \"*.config.mjs\" \"next.config.ts\" \"package.json\" \"tsconfig.json\" \"AGENTS.md\" \"CODE_QUALITY_SUGGESTIONS.md\" \".github/workflows/*.yml\""
   },
   "dependencies": {
     "next": "^16.5.3",

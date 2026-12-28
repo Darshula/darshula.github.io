@@ -1,0 +1,46 @@
+name: Attach static site to release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7.0.1
+      - name: Set up Node.js
+        uses: actions/setup-node@v7.2.0
+        with:
+          node-version: "26"
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Build static site
+        run: npm run build
+      - name: Add static hosting marker
+        run: touch ./out/.nojekyll
+      - name: Package static site
+        id: package
+        run: |
+          archive_name="${GITHUB_REPOSITORY##*/}-${GITHUB_REF_NAME}.zip"
+          cd out
+          zip -qr "../${archive_name}" .
+          echo "archive_name=${archive_name}" >> "$GITHUB_OUTPUT"
+      - name: Attach artifact to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARCHIVE_NAME: ${{ steps.package.outputs.archive_name }}
+        run: gh release upload "$GITHUB_REF_NAME" "$ARCHIVE_NAME" --clobber
+
+  deploy:
+    needs: build
+    uses: ./.github/workflows/gh-pages.yml
+    with:
+      release_tag: ${{ github.ref_name }}
+    permissions:
+      contents: write
