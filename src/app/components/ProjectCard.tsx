@@ -31,32 +31,33 @@ export default async function ProjectCard({ name }: ProjectCardProps) {
 
   return (
     <CardSurface>
-      <a
-        className="block"
-        href={projectData.link}
-        target="_blank"
-        rel="noreferrer noopener"
-      >
-        <div className={cardGridClassName}>
-          <div className="relative col-span-2 mt-1 h-fit">
-            <Image
-              className="rounded-sm border-2 border-solid border-slate-900 group-hover:border-slate-600"
-              src={projectData.imageLink}
-              alt={projectData.name}
-              width={1280}
-              height={1280}
-            />
-          </div>
-          <div className={cardContentColumnClassName}>
-            <h3>
+      <div className={cardGridClassName}>
+        <div className="relative col-span-2 mt-1 h-fit">
+          <Image
+            className="rounded-sm border-2 border-solid border-slate-900 group-hover:border-slate-600"
+            src={projectData.imageLink}
+            alt=""
+            width={1280}
+            height={1280}
+          />
+        </div>
+        <div className={cardContentColumnClassName}>
+          <h3>
+            <a
+              className="group"
+              href={projectData.link}
+              target="_blank"
+              rel="noreferrer noopener"
+              aria-label={`${projectData.name} repository (opens in a new tab)`}
+            >
               {projectData.name}
               <LinkIndicator />
-            </h3>
-            <p className={bodyTextClassName}>{projectData.description}</p>
-            <TagList tags={projectData.tags} />
-          </div>
+            </a>
+          </h3>
+          <p className={bodyTextClassName}>{projectData.description}</p>
+          <TagList tags={projectData.tags} />
         </div>
-      </a>
+      </div>
     </CardSurface>
   );
 }

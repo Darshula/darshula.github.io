@@ -25,7 +25,7 @@ export default function Home() {
 
 function Content() {
   return (
-    <main id="content" className="pt-24 lg:w-[52%] lg:py-24">
+    <main id="content" tabIndex={-1} className="pt-24 lg:w-[52%] lg:py-24">
       <About />
       <Projects />
       <Experience />

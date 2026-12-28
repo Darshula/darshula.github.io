@@ -19,8 +19,15 @@ const projects = [
 
 export default function Projects() {
   return (
-    <section id="projects" className={sectionSpacingClassName}>
-      <StickySectionIdentifier sectionName="Projects" />
+    <section
+      id="projects"
+      aria-labelledby="projects-heading"
+      className={sectionSpacingClassName}
+    >
+      <StickySectionIdentifier
+        sectionName="Projects"
+        headingId="projects-heading"
+      />
       <ul className={sectionListClassName}>
         {projects.map((name) => (
           <li className={cardSpacingClassName} key={name}>
@@ -34,6 +41,7 @@ export default function Projects() {
           target="_blank"
           rel="noreferrer noopener"
           className={groupedLinkClassName}
+          aria-label="View all projects on GitHub (opens in a new tab)"
         >
           View All Projects on Github
           <LinkIndicator />

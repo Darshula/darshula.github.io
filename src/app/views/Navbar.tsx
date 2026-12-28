@@ -15,12 +15,16 @@ const navigationSections = [
   { id: "about", label: "About" },
   { id: "projects", label: "Projects" },
   { id: "experience", label: "Experience" },
-];
+] as const;
+
+type SectionId = (typeof navigationSections)[number]["id"];
 
 export default function Navbar() {
-  const [currentSection, setCurrentSection] = useState("about");
+  const [currentSection, setCurrentSection] = useState<SectionId>("about");
   useEffect(() => {
-    const sections = document.querySelectorAll("section");
+    const sectionHeadings = navigationSections
+      .map(({ id }) => document.getElementById(`${id}-heading`))
+      .filter((heading): heading is HTMLElement => heading !== null);
     const options = {
       root: null,
       rootMargin: "0px",
@@ -29,13 +33,16 @@ export default function Navbar() {
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          setCurrentSection(entry.target.id);
+          const section = navigationSections.find(
+            ({ id }) => `${id}-heading` === entry.target.id,
+          );
+          if (section) {
+            setCurrentSection(section.id);
+          }
         }
       });
     }, options);
-    sections.forEach((section) => {
-      observer.observe(section);
-    });
+    sectionHeadings.forEach((heading) => observer.observe(heading));
     return () => {
       observer.disconnect();
     };
@@ -53,7 +60,10 @@ export default function Navbar() {
           backend systems to cloud infrastructure and applied AI.
         </p>
 
-        <nav aria-label="Section navigation" className="nav hidden lg:block">
+        <nav
+          aria-label="Section navigation"
+          className="nav sr-only focus-within:not-sr-only lg:not-sr-only lg:block"
+        >
           <ul className="mt-24 w-max">
             {navigationSections.map(({ id, label }) => (
               <li key={id}>
@@ -76,12 +86,17 @@ export default function Navbar() {
           </ul>
         </nav>
       </div>
-      <ul id="links" className="mt-8 ml-1 flex items-center">
+      <ul
+        id="links"
+        aria-label="Social profiles"
+        className="mt-8 ml-1 flex items-center"
+      >
         <li>
           <a
             href="https://github.com/Darshula/"
             target="_blank"
             rel="noreferrer noopener"
+            aria-label="GitHub profile (opens in a new tab)"
             title="Darshula | GitHub"
           >
             <svg
@@ -99,6 +114,7 @@ export default function Navbar() {
             href="https://www.linkedin.com/in/tanmay-kulkarni12/"
             target="_blank"
             rel="noreferrer noopener"
+            aria-label="LinkedIn profile (opens in a new tab)"
             title="tanmay-kulkarni12 | LinkedIn"
           >
             <svg
@@ -116,13 +132,20 @@ export default function Navbar() {
   );
 }
 
-type StickySectionIdentifierProps = { sectionName: string };
+type StickySectionIdentifierProps = {
+  sectionName: string;
+  headingId: string;
+};
 export function StickySectionIdentifier({
   sectionName,
+  headingId,
 }: StickySectionIdentifierProps) {
   return (
     <div className="sticky top-0 z-100 -mx-6 bg-transparent px-6 py-5 pb-8 backdrop-blur md:-mx-12 md:px-12 lg:sr-only lg:relative lg:top-auto lg:mx-auto lg:w-full lg:px-0 lg:py-0 lg:opacity-0">
-      <h2 className="text-sm font-bold tracking-widest text-slate-200 uppercase lg:sr-only">
+      <h2
+        id={headingId}
+        className="text-sm font-bold tracking-widest text-slate-200 uppercase lg:sr-only"
+      >
         {sectionName}
       </h2>
     </div>

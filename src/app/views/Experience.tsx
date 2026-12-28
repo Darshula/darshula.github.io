@@ -10,8 +10,15 @@ const experiences = ["aicte", "ybifoundation"];
 
 export default function Experience() {
   return (
-    <section id="experience" className={sectionSpacingClassName}>
-      <StickySectionIdentifier sectionName="experience" />
+    <section
+      id="experience"
+      aria-labelledby="experience-heading"
+      className={sectionSpacingClassName}
+    >
+      <StickySectionIdentifier
+        sectionName="Experience"
+        headingId="experience-heading"
+      />
       <ul className={sectionListClassName}>
         {experiences.map((name) => (
           <li className={cardSpacingClassName} key={name}>

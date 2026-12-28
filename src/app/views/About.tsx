@@ -9,8 +9,12 @@ import { StickySectionIdentifier } from "./Navbar";
 
 export default function About() {
   return (
-    <section id="about" className={`${sectionSpacingClassName} relative`}>
-      <StickySectionIdentifier sectionName="About" />
+    <section
+      id="about"
+      aria-labelledby="about-heading"
+      className={`${sectionSpacingClassName} relative`}
+    >
+      <StickySectionIdentifier sectionName="About" headingId="about-heading" />
       <div>
         <p className={paragraphSpacingClassName}>
           I am a dedicated computer science student with a passion for creating
@@ -44,6 +48,7 @@ export default function About() {
           >
             View Full Résumé
             <LinkIndicator />
+            <span className="sr-only"> (opens in a new tab)</span>
           </a>
         </p>
       </div>
