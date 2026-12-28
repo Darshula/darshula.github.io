@@ -1,18 +1,20 @@
 name: Deploy release artifact to GitHub Pages
 
 on:
-  workflow_call:
-    inputs:
-      release_tag:
-        description: Published release tag whose archive should be deployed
-        required: true
-        type: string
+  workflow_run:
+    workflows: ["Build and publish tagged static site"]
+    types: [completed]
 
 permissions:
   contents: write
 
+concurrency:
+  group: gh-pages
+  cancel-in-progress: true
+
 jobs:
   deploy:
+    if: github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -20,7 +22,7 @@ jobs:
       - name: Download and extract release artifact
         env:
           GH_TOKEN: ${{ github.token }}
-          RELEASE_TAG: ${{ inputs.release_tag }}
+          RELEASE_TAG: ${{ github.event.workflow_run.head_branch }}
         run: |
           archive_name="${GITHUB_REPOSITORY##*/}-${RELEASE_TAG}.zip"
           mkdir ./release-artifact ./gh-pages-site

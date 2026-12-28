@@ -1,8 +1,8 @@
-name: Attach static site to release
+name: Build and publish tagged static site
 
 on:
-  release:
-    types: [published]
+  push:
+    tags: ["**"]
 
 permissions:
   contents: write
@@ -35,12 +35,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           ARCHIVE_NAME: ${{ steps.package.outputs.archive_name }}
-        run: gh release upload "$GITHUB_REF_NAME" "$ARCHIVE_NAME" --clobber
-
-  deploy:
-    needs: build
-    uses: ./.github/workflows/gh-pages.yml
-    with:
-      release_tag: ${{ github.ref_name }}
-    permissions:
-      contents: write
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" "$ARCHIVE_NAME" --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" "$ARCHIVE_NAME" --generate-notes
+          fi
