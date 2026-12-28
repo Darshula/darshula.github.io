@@ -2,17 +2,12 @@ export default function Attribution() {
   return (
     <footer>
       <p className="text-sm tracking-tight !text-slate-500">
-        Color scheme and layout inspired by{" "}
-        <a
-          href="https://brittanychiang.com"
-          target="_blank"
-          rel="noreferrer noopener"
-          aria-label="brittanychiang.com (opens in a new tab)"
-        >
-          brittanychiang.com
-        </a>
-        . Built with Next.js and Tailwind CSS, deployed with GitHub Pages. All
-        text is set in the Inter typeface.
+        Visual design inspired by{" "}
+        <a href="https://brittanychiang.com">Brittany Chiang</a>. Built with{" "}
+        <a href="https://nextjs.org">Next.js</a> and{" "}
+        <a href="https://tailwindcss.com">Tailwind CSS</a>, deployed on{" "}
+        <a href="https://pages.github.com">GitHub Pages</a>. All text is set in the{" "}
+        <a href="https://rsms.me/inter/">Inter</a> typeface.
       </p>
     </footer>
   );
