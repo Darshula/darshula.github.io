@@ -4,7 +4,6 @@ import StickySectionIdentifier from "../components/StickySectionIdentifier";
 import { projectRecords } from "../data";
 import { projectsSection } from "../sections";
 import {
-  cardSpacingClassName,
   featuredLinkTextClassName,
   groupedLinkClassName,
   sectionListClassName,
@@ -21,7 +20,7 @@ export default function Projects() {
       <StickySectionIdentifier section={projectsSection} />
       <ul className={sectionListClassName}>
         {projectRecords.map((project) => (
-          <li className={cardSpacingClassName} key={project.id}>
+          <li key={project.id}>
             <ProjectCard project={project} />
           </li>
         ))}
