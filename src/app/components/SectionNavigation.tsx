@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { navigationSections } from "../sections";
 import type { SectionId } from "../sections";
@@ -11,6 +11,7 @@ type NavigationLinkProps = {
   isActive: boolean;
 };
 
+const initialSectionId = navigationSections[0].id;
 const navigationLinkClassName = "group flex items-center py-3 pr-8 uppercase";
 const navigationIndicatorClassName =
   "mr-4 h-px w-8 shrink-0 origin-left bg-slate-600 transition-[scale,background-color] group-hover:scale-x-200 group-hover:bg-slate-200 group-focus-visible:scale-x-200 group-focus-visible:bg-slate-200";
@@ -18,9 +19,9 @@ const navigationLabelClassName =
   "text-xs font-bold tracking-widest text-slate-500 transition-[translate] group-hover:translate-x-8 group-hover:text-slate-200 group-focus-visible:translate-x-8 group-focus-visible:text-slate-200";
 
 export default function SectionNavigation() {
-  const [currentSection, setCurrentSection] = useState<SectionId>(
-    navigationSections[0].id,
-  );
+  const [currentSection, setCurrentSection] =
+    useState<SectionId>(initialSectionId);
+  const lastActiveSection = useRef<SectionId>(initialSectionId);
 
   useEffect(() => {
     const sections = navigationSections.map(({ id }) => ({
@@ -31,7 +32,7 @@ export default function SectionNavigation() {
 
     const updateCurrentSection = () => {
       const activationLine = window.innerHeight * 0.4;
-      let activeSection: SectionId = navigationSections[0].id;
+      let activeSection: SectionId = initialSectionId;
 
       for (const { id, element } of sections) {
         if (!element || element.getBoundingClientRect().top > activationLine) {
@@ -40,6 +41,11 @@ export default function SectionNavigation() {
         activeSection = id;
       }
 
+      if (activeSection === lastActiveSection.current) {
+        return;
+      }
+
+      lastActiveSection.current = activeSection;
       setCurrentSection(activeSection);
     };
 
