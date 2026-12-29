@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 
 import ExternalLink from "../components/ExternalLink";
 import SectionNavigation from "../components/SectionNavigation";
+import profile from "../data/profile.json";
 
 const roleTitleStyle: CSSProperties = {
   fontSize: "var(--text-4xl)",
@@ -18,11 +19,8 @@ export default function Navbar() {
         <h1 className="mb-4 text-5xl font-bold tracking-tight">
           Tanmay Kulkarni
         </h1>
-        <p style={roleTitleStyle}>Software Engineer</p>
-        <p className="mt-6 mr-24 tracking-tight">
-          I build software across the stack, from user-facing applications and
-          backend systems to cloud infrastructure and applied AI.
-        </p>
+        <p style={roleTitleStyle}>{profile.role}</p>
+        <p className="mt-6 mr-24 tracking-tight">{profile.tagline}</p>
 
         <SectionNavigation />
       </div>
