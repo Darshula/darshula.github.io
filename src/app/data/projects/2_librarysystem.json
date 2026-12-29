@@ -3,6 +3,7 @@
   "description": "Library management in Spring using Thymeleaf and SQLite. Containerized and deployed on Render.com.",
   "imageLink": "https://raw.githubusercontent.com/Darshula/LibrarySystem/main/images/page.png",
   "link": "https://github.com/Darshula/LibrarySystem",
+  "demoLink": "https://librarysystem-3qkm.onrender.com/",
   "tags": [
     "Java",
     "SpringBoot",

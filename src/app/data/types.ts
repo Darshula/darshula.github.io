@@ -3,6 +3,7 @@ export type ProjectData = {
   readonly description: string;
   readonly imageLink: string;
   readonly link: string;
+  readonly demoLink?: string;
   readonly tags: readonly string[];
 };
 
@@ -20,4 +21,3 @@ export type ExperienceData = {
 export type ExperienceRecord = ExperienceData & {
   readonly id: string;
 };
-

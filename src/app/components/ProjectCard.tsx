@@ -6,6 +6,7 @@ import {
   cardContentColumnClassName,
   cardGridClassName,
 } from "../styles/classNames";
+import ChainLinkIcon from "./ChainLinkIcon";
 import CardSurface from "./CardSurface";
 import LinkIndicator from "./LinkIndicator";
 import TagList from "./TagList";
@@ -41,6 +42,21 @@ export default function ProjectCard({ project }: ProjectCardProps) {
             </a>
           </h3>
           <p className={bodyTextClassName}>{project.description}</p>
+          {project.demoLink && (
+            <p className="mt-4 text-sm leading-tight font-medium">
+              <a
+                className="inline-flex items-center gap-2 hover:text-teal-300"
+                data-project-demo-link=""
+                href={project.demoLink}
+                target="_blank"
+                rel="noreferrer noopener"
+                aria-label={`${project.name} live demo (opens in a new tab)`}
+              >
+                <ChainLinkIcon />
+                Live Demo
+              </a>
+            </p>
+          )}
           <TagList tags={project.tags} />
         </div>
       </div>
