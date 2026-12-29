@@ -30,7 +30,7 @@ export default function Projects() {
       </ul>
       <p className={featuredLinkTextClassName}>
         <a
-          href="https://github.com/Darshula"
+          href="https://github.com/Darshula?tab=repositories"
           target="_blank"
           rel="noreferrer noopener"
           className={groupedLinkClassName}
