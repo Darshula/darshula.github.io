@@ -7,11 +7,12 @@
     "dev": "next dev",
     "prebuild": "next telemetry disable",
     "build": "next build",
-    "lint": "eslint src next.config.ts eslint.config.mjs postcss.config.mjs",
+    "lint": "eslint src scripts next.config.ts eslint.config.mjs postcss.config.mjs",
     "lint:fix": "npm run lint -- --fix",
     "format": "npm run format:files -- --write",
     "format:check": "npm run format:files -- --check",
-    "format:files": "prettier \"src/**/*.{ts,tsx,css,json}\" \"*.config.mjs\" \"next.config.ts\" \"package.json\" \"tsconfig.json\" \".github/workflows/*.yml\""
+    "format:files": "prettier \"src/**/*.{ts,tsx,mts,css,json}\" \"scripts/**/*.{mjs,mts}\" \"*.config.mjs\" \"next.config.ts\" \"package.json\" \"tsconfig.json\" \".github/workflows/*.yml\"",
+    "readme:generate": "node scripts/generate-readme.mts"
   },
   "dependencies": {
     "next": "^16.5.3",

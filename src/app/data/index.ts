@@ -1,14 +1,10 @@
+import { compareRecordPaths } from "./recordOrder.mts";
 import type {
   ExperienceData,
   ExperienceRecord,
   ProjectData,
   ProjectRecord,
 } from "./types";
-
-const filenameCollator = new Intl.Collator("en", {
-  numeric: true,
-  sensitivity: "base",
-});
 
 const experienceModules = import.meta.glob<ExperienceData>(
   "./experience/*.json",
@@ -28,9 +24,7 @@ function orderedRecords<T extends object>(
   modules: Record<string, T>,
 ): (T & { readonly id: string })[] {
   return Object.entries(modules)
-    .sort(([leftPath], [rightPath]) =>
-      filenameCollator.compare(leftPath, rightPath),
-    )
+    .sort(([leftPath], [rightPath]) => compareRecordPaths(leftPath, rightPath))
     .map(([path, data]) => ({
       ...data,
       id: path.slice(path.lastIndexOf("/") + 1, -".json".length),
