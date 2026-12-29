@@ -5,9 +5,10 @@ import {
   bodyTextClassName,
   cardContentColumnClassName,
   cardGridClassName,
+  groupedLinkClassName,
 } from "../styles/classNames";
-import ChainLinkIcon from "./ChainLinkIcon";
 import CardSurface from "./CardSurface";
+import ChainLinkIcon from "./ChainLinkIcon";
 import LinkIndicator from "./LinkIndicator";
 import TagList from "./TagList";
 
@@ -15,9 +16,12 @@ type ProjectCardProps = {
   project: ProjectRecord;
 };
 
+const projectHoverClassName =
+  "hover:[&:not(:has([data-project-demo-link]:hover))_[data-project-title]]:text-teal-300! hover:[&:not(:has([data-project-demo-link]:hover))_[data-project-title]>svg]:translate-x-1 hover:[&:not(:has([data-project-demo-link]:hover))_[data-project-title]>svg]:-translate-y-1";
+
 export default function ProjectCard({ project }: ProjectCardProps) {
   return (
-    <CardSurface>
+    <CardSurface className={projectHoverClassName}>
       <div className={cardGridClassName}>
         <div className="relative col-span-2 mt-1 h-fit">
           <Image
@@ -31,7 +35,8 @@ export default function ProjectCard({ project }: ProjectCardProps) {
         <div className={cardContentColumnClassName}>
           <h3>
             <a
-              className="group"
+              className={groupedLinkClassName}
+              data-project-title=""
               href={project.link}
               target="_blank"
               rel="noreferrer noopener"
@@ -45,7 +50,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
           {project.demoLink && (
             <p className="mt-4 text-sm leading-tight font-medium">
               <a
-                className="inline-flex items-center gap-2 hover:text-teal-300"
+                className="inline-flex items-center gap-2"
                 data-project-demo-link=""
                 href={project.demoLink}
                 target="_blank"
