@@ -4,15 +4,11 @@ import about from "../src/app/data/about.json" with { type: "json" };
 import labels from "../src/app/data/labels.json" with { type: "json" };
 import profile from "../src/app/data/profile.json" with { type: "json" };
 import { compareRecordPaths } from "../src/app/data/recordOrder.mts";
-import type {
-  CardData,
-  ExperienceData,
-  ProjectData,
-} from "../src/app/data/types";
+import type { ExperienceData, ProjectData } from "../src/app/data/types";
 
 const dataDirectory = new URL("../src/app/data/", import.meta.url);
 const readmeFile = new URL("../README.md", import.meta.url);
-const thumbnailWidth = 132;
+const thumbnailWidth = 160;
 const separator = " &#183; ";
 
 async function main() {
@@ -72,35 +68,48 @@ async function readRecords<T>(category: string): Promise<T[]> {
   );
 }
 
-function renderProject(project: ProjectData) {
-  const { name, imageLink, link, demoLink } = project;
-  const image = escapeHtml(encodeHref(repositoryPath(imageLink)));
-  return renderCard(
-    project,
-    [
-      `<img src="${image}" width="${thumbnailWidth}" alt="" />`,
-      `### ${markdownLink(name, link)}`,
-    ],
-    demoLink ? markdownLink(labels.links.liveDemo, demoLink) : undefined,
-  );
-}
-
-function renderExperience(experience: ExperienceData) {
-  return renderCard(experience, [
-    `### ${escapeMarkdown(experience.name)}`,
-    `*${escapeMarkdown(experience.duration)}*`,
-  ]);
-}
-
-function renderCard(
-  { description, tags }: CardData,
-  heading: readonly string[],
-  extraLink?: string,
-) {
-  const blocks = [...heading, escapeMarkdown(description)];
-  if (extraLink) {
-    blocks.push(extraLink);
+function renderProject({
+  name,
+  imageLink,
+  link,
+  description,
+  demoLink,
+  tags,
+}: ProjectData) {
+  const image = escapeHtml(encodeRepositoryHref(imageLink));
+  const details = [
+    `<h3>${htmlLink(name, link)}</h3>`,
+    `<p>${escapeHtml(description)}</p>`,
+  ];
+  if (demoLink) {
+    details.push(`<p>${htmlLink(labels.links.liveDemo, demoLink)}</p>`);
   }
+  if (tags.length > 0) {
+    details.push(`<p>${renderTags(tags)}</p>`);
+  }
+  return [
+    '<table role="presentation">',
+    "  <tr>",
+    `    <td valign="top" width="${thumbnailWidth}" nowrap><img src="${image}" width="${thumbnailWidth}" alt="" /></td>`,
+    '    <td valign="top">',
+    ...details.map((detail) => `      ${detail}`),
+    "    </td>",
+    "  </tr>",
+    "</table>",
+  ].join("\n");
+}
+
+function renderExperience({
+  name,
+  duration,
+  description,
+  tags,
+}: ExperienceData) {
+  const blocks = [
+    `### ${escapeMarkdown(name)}`,
+    `*${escapeMarkdown(duration)}*`,
+    escapeMarkdown(description),
+  ];
   if (tags.length > 0) {
     blocks.push(renderTags(tags));
   }
@@ -108,36 +117,20 @@ function renderCard(
 }
 
 function renderTags(tags: readonly string[]) {
-  return tags
-    .map((tag) => {
-      if (/\P{ASCII}/u.test(tag)) {
-        return `<code>${escapeHtml(tag)}</code>`;
-      }
-      const runs = tag.match(/`+/g) ?? [];
-      const fence = "`".repeat(
-        Math.max(0, ...runs.map((run) => run.length)) + 1,
-      );
-      if (runs.length > 0) {
-        return `${fence} ${tag} ${fence}`;
-      }
-      return `${fence}${tag}${fence}`;
-    })
-    .join(separator);
-}
-
-function repositoryPath(href: string) {
-  if (href.startsWith("./")) {
-    return `./public/${href.slice(2)}`;
-  }
-  return href;
+  return tags.map((tag) => `<code>${escapeHtml(tag)}</code>`).join(separator);
 }
 
 function markdownLink(label: string, href: string) {
-  return `[${escapeMarkdown(label)}](${encodeHref(repositoryPath(href))})`;
+  return `[${escapeMarkdown(label)}](${encodeRepositoryHref(href)})`;
 }
 
-function encodeHref(href: string) {
-  return href
+function htmlLink(label: string, href: string) {
+  return `<a href="${escapeHtml(encodeRepositoryHref(href))}">${escapeHtml(label)}</a>`;
+}
+
+function encodeRepositoryHref(href: string) {
+  const path = href.startsWith("./") ? `./public/${href.slice(2)}` : href;
+  return path
     .replace(/\P{ASCII}/gu, encodeURIComponent)
     .replaceAll(" ", "%20")
     .replaceAll("(", "%28")
@@ -160,7 +153,9 @@ function escapeHtml(value: string) {
       .replaceAll("&", "&amp;")
       .replaceAll('"', "&quot;")
       .replaceAll("<", "&lt;")
-      .replaceAll(">", "&gt;"),
+      .replaceAll(">", "&gt;")
+      .replaceAll("\r", "&#13;")
+      .replaceAll("\n", "&#10;"),
   );
 }
 

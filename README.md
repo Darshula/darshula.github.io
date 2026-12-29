@@ -20,73 +20,95 @@ I work part time at IU Dining, where I use inventory and sales data to help plan
 
 ## Projects
 
-<img src="./public/projects/CareerSpeak.png" width="132" alt="" />
+<table role="presentation">
+  <tr>
+    <td valign="top" width="160" nowrap><img src="./public/projects/CareerSpeak.png" width="160" alt="" /></td>
+    <td valign="top">
+      <h3><a href="https://github.com/CareerSpeak">CareerSpeak</a></h3>
+      <p>A job preparation app for web, Android, and iOS that matches r&#233;sum&#233;s to jobs, gives grammar feedback, and lets users practice interviews by voice. A four-person team built the app around an Express API gateway and Flask services running across 10 Docker containers. API response latency stayed below 200 ms under simulated load.</p>
+      <p><code>React Native</code> &#183; <code>Node.js</code> &#183; <code>Express.js</code> &#183; <code>Python</code> &#183; <code>Flask</code> &#183; <code>MySQL</code> &#183; <code>Docker</code> &#183; <code>Microservices</code> &#183; <code>API Gateway</code> &#183; <code>Speech-to-Text</code> &#183; <code>WhisperAI</code></p>
+    </td>
+  </tr>
+</table>
 
-### [CareerSpeak](https://github.com/CareerSpeak)
+<table role="presentation">
+  <tr>
+    <td valign="top" width="160" nowrap><img src="./public/projects/LibrarySystem.png" width="160" alt="" /></td>
+    <td valign="top">
+      <h3><a href="https://github.com/Darshula/LibrarySystem">LibrarySystem</a></h3>
+      <p>A library management app built with Spring Boot and SQLite for a course project organized around client requirements. Jira tracked those requirements and the work planned for each Agile sprint. GitHub Actions runs Maven tests, publishes Docker images, and triggers deployment to Render.</p>
+      <p><a href="https://librarysystem-3qkm.onrender.com/">Live Demo</a></p>
+      <p><code>Java 17</code> &#183; <code>Spring Boot</code> &#183; <code>Spring Data JPA</code> &#183; <code>Thymeleaf</code> &#183; <code>SQLite</code> &#183; <code>Jira</code> &#183; <code>Docker</code> &#183; <code>GitHub Actions</code></p>
+    </td>
+  </tr>
+</table>
 
-A job preparation app for web, Android, and iOS that matches r&#233;sum&#233;s to jobs, gives grammar feedback, and lets users practice interviews by voice. A four-person team built the app around an Express API gateway and Flask services running across 10 Docker containers. API response latency stayed below 200 ms under simulated load.
+<table role="presentation">
+  <tr>
+    <td valign="top" width="160" nowrap><img src="./public/projects/FusionSage.jpeg" width="160" alt="" /></td>
+    <td valign="top">
+      <h3><a href="https://github.com/Darshula/FusionSage">FusionSage</a></h3>
+      <p>A question-answering system that draws on more than 1,000 web and PDF documents as well as SQL data. Combining Pinecone vector search with Cassandra keyword search improved retrieval accuracy by more than 45% in evaluation. The system supported 200 concurrent users in load tests.</p>
+      <p><code>Python</code> &#183; <code>LangChain</code> &#183; <code>OpenAI API</code> &#183; <code>RAG</code> &#183; <code>Hybrid Search</code> &#183; <code>Pinecone</code> &#183; <code>Apache Cassandra</code> &#183; <code>Text-to-SQL</code> &#183; <code>Streamlit</code></p>
+    </td>
+  </tr>
+</table>
 
-`React Native` &#183; `Node.js` &#183; `Express.js` &#183; `Python` &#183; `Flask` &#183; `MySQL` &#183; `Docker` &#183; `Microservices` &#183; `API Gateway` &#183; `Speech-to-Text` &#183; `WhisperAI`
+<table role="presentation">
+  <tr>
+    <td valign="top" width="160" nowrap><img src="./public/projects/GrimReader.png" width="160" alt="" /></td>
+    <td valign="top">
+      <h3><a href="https://github.com/schmitzkr/grimreader">GrimReader</a></h3>
+      <p>An open-source Android client for Grimmory. Three merged upstream pull requests added Material You accents with improved contrast, animated navigation with Predictive Back and right-to-left support, and Material 3 loading and download indicators.</p>
+      <p><code>Kotlin</code> &#183; <code>Android</code> &#183; <code>Jetpack Compose</code> &#183; <code>Material 3</code> &#183; <code>Material You</code> &#183; <code>Predictive Back</code> &#183; <code>RTL Layouts</code> &#183; <code>Open Source</code></p>
+    </td>
+  </tr>
+</table>
 
-<img src="./public/projects/LibrarySystem.png" width="132" alt="" />
+<table role="presentation">
+  <tr>
+    <td valign="top" width="160" nowrap><img src="./public/projects/BareOS.png" width="160" alt="" /></td>
+    <td valign="top">
+      <h3><a href="https://github.com/Darshula/Operating-System-Development">BareOS Operating System</a></h3>
+      <p>A lightweight operating system for RISC-V developed across ten coursework milestones. It boots to a shell, schedules threads, and manages memory. The kernel also provides system calls, UART drivers, and an in-memory filesystem.</p>
+      <p><code>C</code> &#183; <code>RISC-V Assembly</code> &#183; <code>Kernel Development</code> &#183; <code>Thread Scheduling</code> &#183; <code>Synchronization</code> &#183; <code>Memory Management</code> &#183; <code>Filesystem Design</code> &#183; <code>QEMU</code></p>
+    </td>
+  </tr>
+</table>
 
-### [LibrarySystem](https://github.com/Darshula/LibrarySystem)
+<table role="presentation">
+  <tr>
+    <td valign="top" width="160" nowrap><img src="./public/projects/OpenGLGameEngine.png" width="160" alt="" /></td>
+    <td valign="top">
+      <h3><a href="https://github.com/Darshula/OpenGLGameEngine">OpenGL Game Engine</a></h3>
+      <p>A C++17 game engine that started from an OpenGL tutorial and grew into a cross-platform project. Its browser port runs on WebGL 2 using Emscripten and WebAssembly. CMake and CI/CD support Linux, Windows with MSVC and MinGW, and web builds.</p>
+      <p><a href="https://tanmay.pfolio.dev/OpenGLGameEngine">Live Demo</a></p>
+      <p><code>C++17</code> &#183; <code>OpenGL</code> &#183; <code>GLSL</code> &#183; <code>WebGL 2</code> &#183; <code>WebAssembly</code> &#183; <code>Emscripten</code> &#183; <code>CMake</code> &#183; <code>CI/CD</code></p>
+    </td>
+  </tr>
+</table>
 
-A library management app built with Spring Boot and SQLite for a course project organized around client requirements. Jira tracked those requirements and the work planned for each Agile sprint. GitHub Actions runs Maven tests, publishes Docker images, and triggers deployment to Render.
+<table role="presentation">
+  <tr>
+    <td valign="top" width="160" nowrap><img src="./public/projects/NeuralNetwork.png" width="160" alt="" /></td>
+    <td valign="top">
+      <h3><a href="https://github.com/Darshula/neural_network">Neural Network from Scratch</a></h3>
+      <p>A Python library that builds fully connected neural networks with configurable layer sizes and trains them by adjusting weights through backpropagation. It defines four activation functions and two loss functions. An MNIST evaluation reached 96% accuracy.</p>
+      <p><code>Python</code> &#183; <code>Neural Network Library</code> &#183; <code>Backpropagation</code> &#183; <code>Object-Oriented Design</code> &#183; <code>MNIST</code></p>
+    </td>
+  </tr>
+</table>
 
-[Live Demo](https://librarysystem-3qkm.onrender.com/)
-
-`Java 17` &#183; `Spring Boot` &#183; `Spring Data JPA` &#183; `Thymeleaf` &#183; `SQLite` &#183; `Jira` &#183; `Docker` &#183; `GitHub Actions`
-
-<img src="./public/projects/FusionSage.jpeg" width="132" alt="" />
-
-### [FusionSage](https://github.com/Darshula/FusionSage)
-
-A question-answering system that draws on more than 1,000 web and PDF documents as well as SQL data. Combining Pinecone vector search with Cassandra keyword search improved retrieval accuracy by more than 45% in evaluation. The system supported 200 concurrent users in load tests.
-
-`Python` &#183; `LangChain` &#183; `OpenAI API` &#183; `RAG` &#183; `Hybrid Search` &#183; `Pinecone` &#183; `Apache Cassandra` &#183; `Text-to-SQL` &#183; `Streamlit`
-
-<img src="./public/projects/GrimReader.png" width="132" alt="" />
-
-### [GrimReader](https://github.com/schmitzkr/grimreader)
-
-An open-source Android client for Grimmory. Three merged upstream pull requests added Material You accents with improved contrast, animated navigation with Predictive Back and right-to-left support, and Material 3 loading and download indicators.
-
-`Kotlin` &#183; `Android` &#183; `Jetpack Compose` &#183; `Material 3` &#183; `Material You` &#183; `Predictive Back` &#183; `RTL Layouts` &#183; `Open Source`
-
-<img src="./public/projects/BareOS.png" width="132" alt="" />
-
-### [BareOS Operating System](https://github.com/Darshula/Operating-System-Development)
-
-A lightweight operating system for RISC-V developed across ten coursework milestones. It boots to a shell, schedules threads, and manages memory. The kernel also provides system calls, UART drivers, and an in-memory filesystem.
-
-`C` &#183; `RISC-V Assembly` &#183; `Kernel Development` &#183; `Thread Scheduling` &#183; `Synchronization` &#183; `Memory Management` &#183; `Filesystem Design` &#183; `QEMU`
-
-<img src="./public/projects/OpenGLGameEngine.png" width="132" alt="" />
-
-### [OpenGL Game Engine](https://github.com/Darshula/OpenGLGameEngine)
-
-A C++17 game engine that started from an OpenGL tutorial and grew into a cross-platform project. Its browser port runs on WebGL 2 using Emscripten and WebAssembly. CMake and CI/CD support Linux, Windows with MSVC and MinGW, and web builds.
-
-[Live Demo](https://tanmay.pfolio.dev/OpenGLGameEngine)
-
-`C++17` &#183; `OpenGL` &#183; `GLSL` &#183; `WebGL 2` &#183; `WebAssembly` &#183; `Emscripten` &#183; `CMake` &#183; `CI/CD`
-
-<img src="./public/projects/NeuralNetwork.png" width="132" alt="" />
-
-### [Neural Network from Scratch](https://github.com/Darshula/neural_network)
-
-A Python library that builds fully connected neural networks with configurable layer sizes and trains them by adjusting weights through backpropagation. It defines four activation functions and two loss functions. An MNIST evaluation reached 96% accuracy.
-
-`Python` &#183; `Neural Network Library` &#183; `Backpropagation` &#183; `Object-Oriented Design` &#183; `MNIST`
-
-<img src="./public/projects/WebPlots.png" width="132" alt="" />
-
-### [WebPlots](https://github.com/Darshula/WebPlots)
-
-A web app that turns Python and R scripts into interactive 2D and 3D plots. Its Angular frontend sends scripts to a containerized Flask service, which returns Plotly figures and converts output from Matplotlib and ggplot2 for display in the browser.
-
-`Angular` &#183; `TypeScript` &#183; `Python` &#183; `R` &#183; `Flask` &#183; `Docker` &#183; `Plotly` &#183; `Matplotlib` &#183; `ggplot2` &#183; `Data Visualization`
+<table role="presentation">
+  <tr>
+    <td valign="top" width="160" nowrap><img src="./public/projects/WebPlots.png" width="160" alt="" /></td>
+    <td valign="top">
+      <h3><a href="https://github.com/Darshula/WebPlots">WebPlots</a></h3>
+      <p>A web app that turns Python and R scripts into interactive 2D and 3D plots. Its Angular frontend sends scripts to a containerized Flask service, which returns Plotly figures and converts output from Matplotlib and ggplot2 for display in the browser.</p>
+      <p><code>Angular</code> &#183; <code>TypeScript</code> &#183; <code>Python</code> &#183; <code>R</code> &#183; <code>Flask</code> &#183; <code>Docker</code> &#183; <code>Plotly</code> &#183; <code>Matplotlib</code> &#183; <code>ggplot2</code> &#183; <code>Data Visualization</code></p>
+    </td>
+  </tr>
+</table>
 
 [View All Projects on Github](https://github.com/Darshula?tab=repositories)
 
@@ -98,7 +120,7 @@ A web app that turns Python and R scripts into interactive 2D and 3D plots. Its 
 
 Maintain inventory data for more than 40,000 items valued at about $60,000 across two campus retail locations. Map products to storage bins in CBORD Food Service Suite, reconcile receiving records with physical counts to identify discrepancies, and generate inventory reports. Analyze recent sales and waste logs to determine how much stock to replenish each day.
 
-`Inventory Data Management` &#183; `Data Reconciliation` &#183; `CBORD Food Service Suite` &#183; `Inventory Reporting` &#183; `Trend Analysis` &#183; `Replenishment Planning`
+<code>Inventory Data Management</code> &#183; <code>Data Reconciliation</code> &#183; <code>CBORD Food Service Suite</code> &#183; <code>Inventory Reporting</code> &#183; <code>Trend Analysis</code> &#183; <code>Replenishment Planning</code>
 
 ### AI-ML Intern &#183; All India Council for Technical Education
 
@@ -106,7 +128,7 @@ Maintain inventory data for more than 40,000 items valued at about $60,000 acros
 
 Deployed and maintained production-grade machine learning infrastructure on AWS, including three SageMaker endpoints with over 99% uptime and sub-200ms average response times. Built scalable AWS Glue ETL jobs and optimized S3 partitioning to reduce data preprocessing time by over 30%, while lowering ML training costs by more than 20% through spot instances and optimized instance selection. Automated a SageMaker Ground Truth labeling pipeline that processed 20,000 items in two weeks with 92% label quality.
 
-`Python` &#183; `AWS Glue` &#183; `Amazon SageMaker` &#183; `Amazon S3` &#183; `ETL Pipelines` &#183; `Cloud Infrastructure` &#183; `Data Preprocessing` &#183; `Performance Optimization` &#183; `Machine Learning` &#183; `MLOps`
+<code>Python</code> &#183; <code>AWS Glue</code> &#183; <code>Amazon SageMaker</code> &#183; <code>Amazon S3</code> &#183; <code>ETL Pipelines</code> &#183; <code>Cloud Infrastructure</code> &#183; <code>Data Preprocessing</code> &#183; <code>Performance Optimization</code> &#183; <code>Machine Learning</code> &#183; <code>MLOps</code>
 
 ### Machine Learning Intern &#183; YBI Foundation
 
@@ -114,4 +136,4 @@ Deployed and maintained production-grade machine learning infrastructure on AWS,
 
 Developed and optimized Scikit-Learn regression and decision-tree models on an internal dataset of 10,000+ entries, reducing prediction error by 15% and improving model accuracy from 64% to 95% through feature engineering and hyperparameter tuning. Created 10+ interactive dashboards to visualize model performance, identify key feature correlations, and communicate areas for improvement.
 
-`Python` &#183; `Matplotlib` &#183; `Jupyter` &#183; `Scikit-Learn` &#183; `Regression Models` &#183; `Random Forest` &#183; `Decision Trees`
+<code>Python</code> &#183; <code>Matplotlib</code> &#183; <code>Jupyter</code> &#183; <code>Scikit-Learn</code> &#183; <code>Regression Models</code> &#183; <code>Random Forest</code> &#183; <code>Decision Trees</code>
