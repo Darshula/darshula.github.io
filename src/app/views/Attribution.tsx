@@ -12,15 +12,11 @@ export default function Attribution() {
           <span className="sr-only"> (opens in a new tab)</span>
         </a>
         . Built with{" "}
-        <a
-          href="https://nextjs.org"
-          target="_blank"
-          rel="noreferrer noopener"
-        >
+        <a href="https://nextjs.org" target="_blank" rel="noreferrer noopener">
           Next.js
           <span className="sr-only"> (opens in a new tab)</span>
-        </a>
-        {" "}and{" "}
+        </a>{" "}
+        and{" "}
         <a
           href="https://tailwindcss.com"
           target="_blank"
@@ -30,15 +26,11 @@ export default function Attribution() {
           <span className="sr-only"> (opens in a new tab)</span>
         </a>
         , deployed on{" "}
-        <a
-          href="https://vercel.com"
-          target="_blank"
-          rel="noreferrer noopener"
-        >
+        <a href="https://vercel.com" target="_blank" rel="noreferrer noopener">
           Vercel
           <span className="sr-only"> (opens in a new tab)</span>
-        </a>
-        {" "}and{" "}
+        </a>{" "}
+        and{" "}
         <a
           href="https://pages.github.com"
           target="_blank"

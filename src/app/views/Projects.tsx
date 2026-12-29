@@ -1,5 +1,6 @@
 import LinkIndicator from "../components/LinkIndicator";
 import ProjectCard from "../components/ProjectCard";
+import { projectRecords } from "../data";
 import {
   cardSpacingClassName,
   featuredLinkTextClassName,
@@ -8,14 +9,6 @@ import {
   sectionSpacingClassName,
 } from "../styles/classNames";
 import { StickySectionIdentifier } from "./Navbar";
-
-const projects = [
-  "careerspeak",
-  "librarysystem",
-  "fusionsage",
-  "webplots",
-  "neural_network",
-];
 
 export default function Projects() {
   return (
@@ -29,9 +22,9 @@ export default function Projects() {
         headingId="projects-heading"
       />
       <ul className={sectionListClassName}>
-        {projects.map((name) => (
-          <li className={cardSpacingClassName} key={name}>
-            <ProjectCard name={name} />
+        {projectRecords.map((project) => (
+          <li className={cardSpacingClassName} key={project.id}>
+            <ProjectCard project={project} />
           </li>
         ))}
       </ul>

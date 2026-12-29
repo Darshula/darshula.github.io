@@ -1,7 +1,7 @@
 import { tagPillClassName } from "../styles/classNames";
 
 type TagListProps = {
-  tags: string[];
+  tags: readonly string[];
 };
 
 export default function TagList({ tags }: TagListProps) {
