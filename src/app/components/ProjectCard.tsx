@@ -33,7 +33,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
       <div className={cardGridClassName}>
         <div className="relative col-span-2 mt-1 h-fit">
           <Image
-            className="aspect-[auto_16/9] h-auto max-w-full rounded-sm border-2 border-solid border-slate-900 group-hover:border-slate-600"
+            className="h-auto max-w-full rounded-sm border-2 border-solid border-slate-900 group-hover:border-slate-600"
             src={project.imageLink}
             alt=""
             width={thumbnailWidth}
