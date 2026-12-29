@@ -7,7 +7,7 @@ type CardSurfaceProps = {
   children: ReactNode;
 };
 
-const cardSurfaceClassName = `group relative ${cardSpacingClassName} transition-all group-hover/list:opacity-50 hover:!opacity-100`;
+const cardSurfaceClassName = `group relative ${cardSpacingClassName} transition-opacity group-hover/list:opacity-50 hover:!opacity-100`;
 
 export default function CardSurface({ children }: CardSurfaceProps) {
   return (
