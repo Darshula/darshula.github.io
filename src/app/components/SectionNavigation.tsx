@@ -60,11 +60,23 @@ export default function SectionNavigation() {
       });
     };
 
+    const resizeObserver = new ResizeObserver(scheduleUpdate);
+    const content = document.getElementById("content");
+    if (content) {
+      resizeObserver.observe(content);
+    }
+    for (const { element } of sections) {
+      if (element) {
+        resizeObserver.observe(element);
+      }
+    }
+
     scheduleUpdate();
     window.addEventListener("scroll", scheduleUpdate, { passive: true });
     window.addEventListener("resize", scheduleUpdate);
 
     return () => {
+      resizeObserver.disconnect();
       window.removeEventListener("scroll", scheduleUpdate);
       window.removeEventListener("resize", scheduleUpdate);
       if (animationFrame !== null) {
