@@ -25,9 +25,3 @@ a:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 4px;
 }
-
-nav ul li a {
-  text-transform: uppercase;
-  display: flex;
-  align-items: center;
-}

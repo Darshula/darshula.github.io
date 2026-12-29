@@ -11,7 +11,7 @@ type NavigationLinkProps = {
   isActive: boolean;
 };
 
-const navigationLinkClassName = "group py-3";
+const navigationLinkClassName = "group flex items-center py-3 uppercase";
 const navigationIndicatorClassName =
   "mr-4 h-px w-8 bg-slate-600 transition-[width,background-color] group-hover:w-16 group-hover:bg-slate-200 group-focus-visible:w-16 group-focus-visible:bg-slate-200";
 const navigationLabelClassName =
