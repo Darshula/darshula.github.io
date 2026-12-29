@@ -25,21 +25,29 @@ export default function SectionNavigation() {
   const lastActiveSection = useRef<SectionId>(initialSectionId);
 
   useEffect(() => {
-    const sections = navigationSections.map(({ id }) => ({
-      id,
-      element: document.getElementById(id),
-    }));
-    let animationFrame: number | null = null;
+    const sections = navigationSections.flatMap(({ id }) => {
+      const element = document.getElementById(id);
+      return element ? [{ id, element }] : [];
+    });
+    const lastSection = sections.at(-1);
+    const scrollRoot = document.scrollingElement;
 
     const updateCurrentSection = () => {
       const activationLine = window.innerHeight * 0.4;
       let activeSection: SectionId = initialSectionId;
 
       for (const { id, element } of sections) {
-        if (!element || element.getBoundingClientRect().top > activationLine) {
+        if (element.getBoundingClientRect().top > activationLine) {
           break;
         }
         activeSection = id;
+      }
+
+      if (scrollRoot && lastSection && activeSection !== lastSection.id) {
+        const maxScrollTop = scrollRoot.scrollHeight - scrollRoot.clientHeight;
+        if (maxScrollTop > 0 && scrollRoot.scrollTop >= maxScrollTop - 1) {
+          activeSection = lastSection.id;
+        }
       }
 
       if (activeSection === lastActiveSection.current) {
@@ -50,39 +58,23 @@ export default function SectionNavigation() {
       setCurrentSection(activeSection);
     };
 
-    const scheduleUpdate = () => {
-      if (animationFrame !== null) {
-        return;
-      }
-
-      animationFrame = window.requestAnimationFrame(() => {
-        animationFrame = null;
-        updateCurrentSection();
-      });
-    };
-
-    const resizeObserver = new ResizeObserver(scheduleUpdate);
+    const resizeObserver = new ResizeObserver(updateCurrentSection);
     const content = document.getElementById(contentId);
     if (content) {
       resizeObserver.observe(content);
     }
     for (const { element } of sections) {
-      if (element) {
-        resizeObserver.observe(element);
-      }
+      resizeObserver.observe(element);
     }
 
-    scheduleUpdate();
-    window.addEventListener("scroll", scheduleUpdate, { passive: true });
-    window.addEventListener("resize", scheduleUpdate);
+    updateCurrentSection();
+    window.addEventListener("scroll", updateCurrentSection, { passive: true });
+    window.addEventListener("resize", updateCurrentSection);
 
     return () => {
       resizeObserver.disconnect();
-      window.removeEventListener("scroll", scheduleUpdate);
-      window.removeEventListener("resize", scheduleUpdate);
-      if (animationFrame !== null) {
-        window.cancelAnimationFrame(animationFrame);
-      }
+      window.removeEventListener("scroll", updateCurrentSection);
+      window.removeEventListener("resize", updateCurrentSection);
     };
   }, []);
 

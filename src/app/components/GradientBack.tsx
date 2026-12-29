@@ -15,36 +15,19 @@ export default function GradientBack({ className }: GradientBackProps) {
       return;
     }
 
-    let pointerX = 0;
-    let pointerY = 0;
-    let animationFrame: number | null = null;
-
-    const scheduleGradientUpdate = (event: PointerEvent) => {
-      pointerX = event.clientX;
-      pointerY = event.clientY;
-
-      if (animationFrame !== null) {
-        return;
-      }
-
-      animationFrame = window.requestAnimationFrame(() => {
-        animationFrame = null;
-        background.style.setProperty(
-          "--gradient-position",
-          `${pointerX}px ${pointerY}px`,
-        );
-      });
+    const updateGradient = ({ clientX, clientY }: PointerEvent) => {
+      background.style.setProperty(
+        "--gradient-position",
+        `${clientX}px ${clientY}px`,
+      );
     };
 
-    window.addEventListener("pointermove", scheduleGradientUpdate, {
+    window.addEventListener("pointermove", updateGradient, {
       passive: true,
     });
 
     return () => {
-      window.removeEventListener("pointermove", scheduleGradientUpdate);
-      if (animationFrame !== null) {
-        window.cancelAnimationFrame(animationFrame);
-      }
+      window.removeEventListener("pointermove", updateGradient);
     };
   }, []);
 
