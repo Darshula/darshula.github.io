@@ -1,20 +1,21 @@
 import LinkIndicator from "../components/LinkIndicator";
+import StickySectionIdentifier from "../components/StickySectionIdentifier";
+import { aboutSection } from "../sections";
 import {
   featuredLinkTextClassName,
   groupedLinkClassName,
   paragraphSpacingClassName,
   sectionSpacingClassName,
 } from "../styles/classNames";
-import { StickySectionIdentifier } from "./Navbar";
 
 export default function About() {
   return (
     <section
-      id="about"
-      aria-labelledby="about-heading"
+      id={aboutSection.id}
+      aria-labelledby={aboutSection.headingId}
       className={`${sectionSpacingClassName} relative`}
     >
-      <StickySectionIdentifier sectionName="About" headingId="about-heading" />
+      <StickySectionIdentifier section={aboutSection} />
       <div>
         <p className={paragraphSpacingClassName}>
           I am a dedicated computer science student with a passion for creating

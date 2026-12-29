@@ -1,23 +1,21 @@
 import ExperienceCard from "../components/ExperienceCard";
+import StickySectionIdentifier from "../components/StickySectionIdentifier";
 import { experienceRecords } from "../data";
+import { experienceSection } from "../sections";
 import {
   cardSpacingClassName,
   sectionListClassName,
   sectionSpacingClassName,
 } from "../styles/classNames";
-import { StickySectionIdentifier } from "./Navbar";
 
 export default function Experience() {
   return (
     <section
-      id="experience"
-      aria-labelledby="experience-heading"
+      id={experienceSection.id}
+      aria-labelledby={experienceSection.headingId}
       className={sectionSpacingClassName}
     >
-      <StickySectionIdentifier
-        sectionName="Experience"
-        headingId="experience-heading"
-      />
+      <StickySectionIdentifier section={experienceSection} />
       <ul className={sectionListClassName}>
         {experienceRecords.map((experience) => (
           <li className={cardSpacingClassName} key={experience.id}>
