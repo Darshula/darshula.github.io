@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 import type { ProjectRecord } from "../data";
 import {
   bodyTextClassName,
@@ -16,6 +18,7 @@ type ProjectCardProps = {
 };
 
 const thumbnailWidth = 384;
+const thumbnailFallbackHeight = (thumbnailWidth * 9) / 16;
 
 const projectHoverClassName =
   "hover:[&:not(:has([data-project-demo-link]:hover))]:[--project-link-hover:1]";
@@ -29,11 +32,12 @@ export default function ProjectCard({ project }: ProjectCardProps) {
     <CardSurface className={projectHoverClassName}>
       <div className={cardGridClassName}>
         <div className="relative col-span-2 mt-1 h-fit">
-          <img
+          <Image
             className="aspect-[auto_16/9] h-auto max-w-full rounded-sm border-2 border-solid border-slate-900 group-hover:border-slate-600"
             src={project.imageLink}
             alt=""
             width={thumbnailWidth}
+            height={thumbnailFallbackHeight}
             loading="lazy"
             decoding="async"
           />
