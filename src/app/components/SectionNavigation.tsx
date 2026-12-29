@@ -11,11 +11,11 @@ type NavigationLinkProps = {
   isActive: boolean;
 };
 
-const navigationLinkClassName = "group flex items-center py-3 uppercase";
+const navigationLinkClassName = "group flex items-center py-3 pr-8 uppercase";
 const navigationIndicatorClassName =
-  "mr-4 h-px w-8 bg-slate-600 transition-[width,background-color] group-hover:w-16 group-hover:bg-slate-200 group-focus-visible:w-16 group-focus-visible:bg-slate-200";
+  "mr-4 h-px w-8 shrink-0 origin-left bg-slate-600 transition-[scale,background-color] group-hover:scale-x-200 group-hover:bg-slate-200 group-focus-visible:scale-x-200 group-focus-visible:bg-slate-200";
 const navigationLabelClassName =
-  "text-xs font-bold tracking-widest text-slate-500 group-hover:text-slate-200 group-focus-visible:text-slate-200";
+  "text-xs font-bold tracking-widest text-slate-500 transition-[translate] group-hover:translate-x-8 group-hover:text-slate-200 group-focus-visible:translate-x-8 group-focus-visible:text-slate-200";
 
 export default function SectionNavigation() {
   const [currentSection, setCurrentSection] = useState<SectionId>(
@@ -96,10 +96,10 @@ function NavigationLink({ id, label, isActive }: NavigationLinkProps) {
     >
       <span
         aria-hidden="true"
-        className={`${navigationIndicatorClassName} ${isActive ? "w-16 !bg-slate-200" : ""}`}
+        className={`${navigationIndicatorClassName} ${isActive ? "scale-x-200 !bg-slate-200" : ""}`}
       />
       <span
-        className={`${navigationLabelClassName} ${isActive ? "!text-slate-200" : ""}`}
+        className={`${navigationLabelClassName} ${isActive ? "translate-x-8 !text-slate-200" : ""}`}
       >
         {label}
       </span>
