@@ -17,7 +17,11 @@ type ProjectCardProps = {
 const thumbnailWidth = 384;
 
 const projectHoverClassName =
-  "hover:[&:not(:has([data-project-demo-link]:hover))_[data-project-title]]:text-teal-300! hover:[&:not(:has([data-project-demo-link]:hover))_[data-project-title]>svg]:translate-x-1 hover:[&:not(:has([data-project-demo-link]:hover))_[data-project-title]>svg]:-translate-y-1";
+  "hover:[&:not(:has([data-project-demo-link]:hover))]:[--project-link-hover:1]";
+const projectTitleClassName =
+  "text-[color:color-mix(in_oklab,var(--color-teal-300)_calc(var(--project-link-hover,0)*100%),var(--color-slate-200))]! hover:text-teal-300!";
+const projectArrowClassName =
+  "translate-x-[calc(var(--project-link-hover,0)*var(--spacing))] translate-y-[calc(1px_-_var(--project-link-hover,0)*(1px_+_var(--spacing)))]";
 
 export default function ProjectCard({ project }: ProjectCardProps) {
   return (
@@ -36,15 +40,14 @@ export default function ProjectCard({ project }: ProjectCardProps) {
         <div className={cardContentColumnClassName}>
           <h3>
             <a
-              className={groupedLinkClassName}
-              data-project-title=""
+              className={`${groupedLinkClassName} ${projectTitleClassName}`}
               href={project.link}
               target="_blank"
               rel="noreferrer noopener"
               aria-label={`${project.name} repository (opens in a new tab)`}
             >
               {project.name}
-              <LinkIndicator />
+              <LinkIndicator restingPositionClassName={projectArrowClassName} />
             </a>
           </h3>
           <p className={bodyTextClassName}>{project.description}</p>
