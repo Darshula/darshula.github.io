@@ -1,7 +1,7 @@
 {
   "name": "Neural Network from Scratch",
   "description": "A Python library that builds fully connected neural networks with configurable layer sizes and trains them by adjusting weights through backpropagation. It defines four activation functions and two loss functions. An MNIST evaluation reached 96% accuracy.",
-  "imageLink": "./neural_network.png",
+  "imageLink": "./projects/NeuralNetwork.png",
   "link": "https://github.com/Darshula/neural_network",
   "tags": [
     "Python",

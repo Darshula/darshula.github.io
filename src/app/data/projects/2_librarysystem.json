@@ -1,7 +1,7 @@
 {
   "name": "LibrarySystem",
   "description": "A library management app built with Spring Boot and SQLite for a course project organized around client requirements. Jira tracked those requirements and the work planned for each Agile sprint. GitHub Actions runs Maven tests, publishes Docker images, and triggers deployment to Render.",
-  "imageLink": "https://raw.githubusercontent.com/Darshula/LibrarySystem/main/images/page.png",
+  "imageLink": "./projects/LibrarySystem.png",
   "link": "https://github.com/Darshula/LibrarySystem",
   "demoLink": "https://librarysystem-3qkm.onrender.com/",
   "tags": [

@@ -1,7 +1,7 @@
 {
   "name": "WebPlots",
   "description": "A web app that turns Python and R scripts into interactive 2D and 3D plots. Its Angular frontend sends scripts to a containerized Flask service, which returns Plotly figures and converts output from Matplotlib and ggplot2 for display in the browser.",
-  "imageLink": "https://raw.githubusercontent.com/Darshula/WebPlots/main/assets/screenshot.png",
+  "imageLink": "./projects/WebPlots.png",
   "link": "https://github.com/Darshula/WebPlots",
   "tags": [
     "Angular",

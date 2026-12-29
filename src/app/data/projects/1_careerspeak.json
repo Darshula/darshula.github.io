@@ -1,7 +1,7 @@
 {
   "name": "CareerSpeak",
   "description": "A job preparation app for web, Android, and iOS that matches résumés to jobs, gives grammar feedback, and lets users practice interviews by voice. A four-person team built the app around an Express API gateway and Flask services running across 10 Docker containers. API response latency stayed below 200 ms under simulated load.",
-  "imageLink": "https://raw.githubusercontent.com/CareerSpeak/CareerSpeak/main/images/devices.png",
+  "imageLink": "./projects/CareerSpeak.png",
   "link": "https://github.com/CareerSpeak",
   "tags": [
     "React Native",

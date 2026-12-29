@@ -1,7 +1,7 @@
 {
   "name": "FusionSage",
   "description": "A question-answering system that draws on more than 1,000 web and PDF documents as well as SQL data. Combining Pinecone vector search with Cassandra keyword search improved retrieval accuracy by more than 45% in evaluation. The system supported 200 concurrent users in load tests.",
-  "imageLink": "https://raw.githubusercontent.com/Darshula/FusionSage/main/images/page.jpeg",
+  "imageLink": "./projects/FusionSage.jpeg",
   "link": "https://github.com/Darshula/FusionSage",
   "tags": [
     "Python",
