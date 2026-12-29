@@ -5,16 +5,13 @@ html {
 }
 
 h1,
-h2 {
+h2,
+a {
   color: var(--color-slate-200);
 }
 
 p {
   color: var(--color-slate-400);
-}
-
-a {
-  color: var(--color-slate-200);
 }
 
 a:hover {

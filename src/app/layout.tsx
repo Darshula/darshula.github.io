@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import type { ReactNode } from "react";
 
+import profile from "./data/profile.json";
 import "./globals.css";
 
 type RootLayoutProps = {
@@ -11,8 +12,8 @@ type RootLayoutProps = {
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Tanmay Kulkarni | Portfolio",
-  description: "Welcome to my portfolio!",
+  title: `${profile.name} · ${profile.portfolioLink.label}`,
+  description: profile.description,
   icons: {
     icon: "./favicon.svg",
   },

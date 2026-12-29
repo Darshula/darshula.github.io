@@ -1,3 +1,5 @@
+import labels from "../data/labels.json";
+
 type TagListProps = {
   tags: readonly string[];
 };
@@ -5,7 +7,7 @@ type TagListProps = {
 export default function TagList({ tags }: TagListProps) {
   return (
     <ul
-      aria-label="Skills and technologies"
+      aria-label={labels.skillsAndTechnologies}
       className="mt-4 flex flex-wrap items-start gap-x-1.5 gap-y-2"
     >
       {tags.map((tag) => (

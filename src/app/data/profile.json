@@ -1,4 +1,28 @@
 {
+  "name": "Tanmay Kulkarni",
   "role": "Software Engineer",
-  "tagline": "I build software across the stack, from user-facing applications and backend systems to cloud infrastructure and applied AI."
+  "tagline": "I build software across the stack, from user-facing applications and backend systems to cloud infrastructure and applied AI.",
+  "description": "Welcome to my portfolio!",
+  "portfolioLink": {
+    "label": "Portfolio",
+    "href": "https://darshula.github.io/"
+  },
+  "socialLinks": {
+    "github": {
+      "label": "GitHub",
+      "href": "https://github.com/Darshula/"
+    },
+    "linkedin": {
+      "label": "LinkedIn",
+      "href": "https://www.linkedin.com/in/tanmay-kulkarni12/"
+    }
+  },
+  "resumeLink": {
+    "label": "View Full Résumé",
+    "href": "./TanmayKulkarniResume.pdf"
+  },
+  "projectsLink": {
+    "label": "View All Projects on Github",
+    "href": "https://github.com/Darshula?tab=repositories"
+  }
 }

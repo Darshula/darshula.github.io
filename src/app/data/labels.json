@@ -1,0 +1,18 @@
+{
+  "sections": {
+    "about": "About",
+    "projects": "Projects",
+    "experience": "Experience"
+  },
+  "navigation": {
+    "skipToContent": "Skip to Content",
+    "sections": "Section navigation",
+    "socialProfiles": "Social profiles"
+  },
+  "links": {
+    "liveDemo": "Live Demo",
+    "newTabAnnouncement": "(opens in a new tab)",
+    "profile": "profile"
+  },
+  "skillsAndTechnologies": "Skills and technologies"
+}

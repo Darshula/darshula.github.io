@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 
+import labels from "../data/labels.json";
+
 type ExternalLinkProps = {
   href: string;
   children: ReactNode;
@@ -9,7 +11,7 @@ type ExternalLinkProps = {
   [attribute: `data-${string}`]: string | undefined;
 };
 
-const newTabAnnouncement = " (opens in a new tab)";
+const newTabAnnouncement = ` ${labels.links.newTabAnnouncement}`;
 
 export default function ExternalLink({
   href,

@@ -1,20 +1,9 @@
-export const aboutSection = {
-  id: "about",
-  label: "About",
-  headingId: "about-heading",
-} as const;
+import labels from "./data/labels.json";
 
-export const projectsSection = {
-  id: "projects",
-  label: "Projects",
-  headingId: "projects-heading",
-} as const;
-
-export const experienceSection = {
-  id: "experience",
-  label: "Experience",
-  headingId: "experience-heading",
-} as const;
+export const contentId = "content";
+export const aboutSection = createSection("about");
+export const projectsSection = createSection("projects");
+export const experienceSection = createSection("experience");
 
 export const navigationSections = [
   aboutSection,
@@ -24,3 +13,11 @@ export const navigationSections = [
 
 export type PortfolioSection = (typeof navigationSections)[number];
 export type SectionId = PortfolioSection["id"];
+
+function createSection<Id extends keyof typeof labels.sections>(id: Id) {
+  return {
+    id,
+    label: labels.sections[id],
+    headingId: `${id}-heading`,
+  } as const;
+}

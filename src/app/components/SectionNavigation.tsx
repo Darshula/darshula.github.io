@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 
-import { navigationSections } from "../sections";
+import labels from "../data/labels.json";
+import { contentId, navigationSections } from "../sections";
 import type { SectionId } from "../sections";
 
 type NavigationLinkProps = {
@@ -61,7 +62,7 @@ export default function SectionNavigation() {
     };
 
     const resizeObserver = new ResizeObserver(scheduleUpdate);
-    const content = document.getElementById("content");
+    const content = document.getElementById(contentId);
     if (content) {
       resizeObserver.observe(content);
     }
@@ -87,7 +88,7 @@ export default function SectionNavigation() {
 
   return (
     <nav
-      aria-label="Section navigation"
+      aria-label={labels.navigation.sections}
       className="nav sr-only focus-within:not-sr-only lg:not-sr-only lg:block"
     >
       <ul className="mt-24 w-max">

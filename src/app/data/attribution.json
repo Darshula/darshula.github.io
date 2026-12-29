@@ -1,0 +1,15 @@
+[
+  { "text": "Visual design inspired by " },
+  { "text": "Brittany Chiang", "href": "https://brittanychiang.com" },
+  { "text": ". Built with " },
+  { "text": "Next.js", "href": "https://nextjs.org" },
+  { "text": " and " },
+  { "text": "Tailwind CSS", "href": "https://tailwindcss.com" },
+  { "text": ", deployed on " },
+  { "text": "Vercel", "href": "https://vercel.com" },
+  { "text": " and " },
+  { "text": "Github Pages", "href": "https://pages.github.com" },
+  { "text": ". All text is set in the " },
+  { "text": "Inter", "href": "https://rsms.me/inter/" },
+  { "text": " typeface." }
+]

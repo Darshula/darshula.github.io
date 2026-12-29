@@ -1,42 +1,19 @@
-import ExternalLink from "../components/ExternalLink";
-import LinkIndicator from "../components/LinkIndicator";
+import CardList from "../components/CardList";
+import FeaturedLink from "../components/FeaturedLink";
 import ProjectCard from "../components/ProjectCard";
-import StickySectionIdentifier from "../components/StickySectionIdentifier";
+import SectionLayout from "../components/SectionLayout";
 import { projectRecords } from "../data";
+import profile from "../data/profile.json";
 import { projectsSection } from "../sections";
-import {
-  featuredLinkTextClassName,
-  groupedLinkClassName,
-  sectionListClassName,
-  sectionSpacingClassName,
-} from "../styles/classNames";
 
 export default function Projects() {
   return (
-    <section
-      id={projectsSection.id}
-      aria-labelledby={projectsSection.headingId}
-      className={sectionSpacingClassName}
-    >
-      <StickySectionIdentifier section={projectsSection} />
-      <ul className={sectionListClassName}>
-        {projectRecords.map((project) => (
-          <li key={project.id}>
-            <ProjectCard project={project} />
-          </li>
-        ))}
-      </ul>
-      <p className={featuredLinkTextClassName}>
-        <ExternalLink
-          href="https://github.com/Darshula?tab=repositories"
-
-          className={groupedLinkClassName}
-          accessibleLabel="View all projects on GitHub"
-        >
-          View All Projects on Github
-          <LinkIndicator />
-        </ExternalLink>
-      </p>
-    </section>
+    <SectionLayout section={projectsSection}>
+      <CardList
+        records={projectRecords}
+        renderCard={(project) => <ProjectCard project={project} />}
+      />
+      <FeaturedLink {...profile.projectsLink} />
+    </SectionLayout>
   );
 }
