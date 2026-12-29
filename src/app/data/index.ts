@@ -5,6 +5,11 @@ import type {
   ProjectRecord,
 } from "./types";
 
+const filenameCollator = new Intl.Collator("en", {
+  numeric: true,
+  sensitivity: "base",
+});
+
 const experienceModules = import.meta.glob<ExperienceData>(
   "./experience/*.json",
   { eager: true, import: "default" },
@@ -24,10 +29,7 @@ function orderedRecords<T extends object>(
 ): (T & { readonly id: string })[] {
   return Object.entries(modules)
     .sort(([leftPath], [rightPath]) =>
-      leftPath.localeCompare(rightPath, "en", {
-        numeric: true,
-        sensitivity: "base",
-      }),
+      filenameCollator.compare(leftPath, rightPath),
     )
     .map(([path, data]) => ({
       ...data,
