@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-import type { ProjectRecord } from "../data";
+import type { ProjectRecord } from "../data/types";
 import {
   bodyTextClassName,
   cardContentColumnClassName,

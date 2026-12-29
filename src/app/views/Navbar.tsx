@@ -1,6 +1,6 @@
-import ExternalLink from "../components/ExternalLink";
 import type { CSSProperties } from "react";
 
+import ExternalLink from "../components/ExternalLink";
 import SectionNavigation from "../components/SectionNavigation";
 
 const roleTitleStyle: CSSProperties = {

@@ -5,9 +5,10 @@ import { aboutSection } from "../sections";
 import {
   featuredLinkTextClassName,
   groupedLinkClassName,
-  paragraphSpacingClassName,
   sectionSpacingClassName,
 } from "../styles/classNames";
+
+const paragraphSpacingClassName = "mb-4";
 
 export default function About() {
   return (

@@ -1,4 +1,4 @@
-import type { ExperienceRecord } from "../data";
+import type { ExperienceRecord } from "../data/types";
 import {
   bodyTextClassName,
   cardContentColumnClassName,

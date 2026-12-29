@@ -1,9 +1,9 @@
 import GradientBack from "./components/GradientBack";
-import Navbar from "./views/Navbar";
 import About from "./views/About";
-import Projects from "./views/Projects";
 import Attribution from "./views/Attribution";
 import Experience from "./views/Experience";
+import Navbar from "./views/Navbar";
+import Projects from "./views/Projects";
 
 export default function Home() {
   return (

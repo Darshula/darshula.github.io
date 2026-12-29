@@ -36,10 +36,3 @@ function orderedRecords<T extends object>(
       id: path.slice(path.lastIndexOf("/") + 1, -".json".length),
     }));
 }
-
-export type {
-  ExperienceData,
-  ExperienceRecord,
-  ProjectData,
-  ProjectRecord,
-} from "./types";
