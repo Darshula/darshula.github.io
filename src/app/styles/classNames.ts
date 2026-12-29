@@ -7,5 +7,3 @@ export const sectionListClassName = "group/list *:mb-12";
 export const paragraphSpacingClassName = "mb-4";
 export const groupedLinkClassName = "group/link";
 export const featuredLinkTextClassName = "leading-tight font-medium";
-export const tagPillClassName =
-  "flex items-center rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium leading-5 text-teal-300";

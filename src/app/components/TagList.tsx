@@ -1,15 +1,19 @@
-import { tagPillClassName } from "../styles/classNames";
-
 type TagListProps = {
   tags: readonly string[];
 };
 
 export default function TagList({ tags }: TagListProps) {
   return (
-    <ul aria-label="Skills and technologies" className="mt-2 flex flex-wrap">
+    <ul
+      aria-label="Skills and technologies"
+      className="mt-4 flex flex-wrap items-start gap-x-1.5 gap-y-2"
+    >
       {tags.map((tag) => (
-        <li className="mt-2 mr-1.5" key={tag}>
-          <span className={tagPillClassName}>{tag}</span>
+        <li
+          className="flex items-center rounded-full bg-teal-400/10 px-3 py-1 text-xs leading-5 font-medium text-teal-300"
+          key={tag}
+        >
+          {tag}
         </li>
       ))}
     </ul>
