@@ -29,8 +29,10 @@ export default function GradientBack({ className }: GradientBackProps) {
 
       animationFrame = window.requestAnimationFrame(() => {
         animationFrame = null;
-        background.style.setProperty("--gradient-x", `${pointerX}px`);
-        background.style.setProperty("--gradient-y", `${pointerY}px`);
+        background.style.setProperty(
+          "--gradient-position",
+          `${pointerX}px ${pointerY}px`,
+        );
       });
     };
 
@@ -52,7 +54,7 @@ export default function GradientBack({ className }: GradientBackProps) {
       aria-hidden="true"
       style={{
         backgroundImage:
-          "radial-gradient(circle at var(--gradient-x, 0px) var(--gradient-y, 0px), rgba(29, 78, 216, 0.15), transparent 80%)",
+          "radial-gradient(circle at var(--gradient-position, 0px 0px), rgba(29, 78, 216, 0.15), transparent 80%)",
       }}
       className={`fixed inset-0 z-[-10] size-full ${className}`}
     />
