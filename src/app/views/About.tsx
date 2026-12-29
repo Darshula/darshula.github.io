@@ -1,3 +1,4 @@
+import ExternalLink from "../components/ExternalLink";
 import LinkIndicator from "../components/LinkIndicator";
 import StickySectionIdentifier from "../components/StickySectionIdentifier";
 import { aboutSection } from "../sections";
@@ -41,16 +42,13 @@ export default function About() {
           and inspires my creative process in technology.
         </p>
         <p className={`mt-8 ${featuredLinkTextClassName}`}>
-          <a
+          <ExternalLink
             href="./TanmayKulkarniResume.pdf"
-            target="_blank"
-            rel="noreferrer noopener"
             className={groupedLinkClassName}
           >
             View Full Résumé
             <LinkIndicator />
-            <span className="sr-only"> (opens in a new tab)</span>
-          </a>
+          </ExternalLink>
         </p>
       </div>
     </section>

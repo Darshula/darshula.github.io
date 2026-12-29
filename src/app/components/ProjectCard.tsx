@@ -7,6 +7,7 @@ import {
 } from "../styles/classNames";
 import CardSurface from "./CardSurface";
 import ChainLinkIcon from "./ChainLinkIcon";
+import ExternalLink from "./ExternalLink";
 import LinkIndicator from "./LinkIndicator";
 import TagList from "./TagList";
 
@@ -39,31 +40,29 @@ export default function ProjectCard({ project }: ProjectCardProps) {
         </div>
         <div className={cardContentColumnClassName}>
           <h3>
-            <a
+            <ExternalLink
               className={`${groupedLinkClassName} ${projectTitleClassName}`}
               href={project.link}
-              target="_blank"
-              rel="noreferrer noopener"
-              aria-label={`${project.name} repository (opens in a new tab)`}
+
+              accessibleLabel={`${project.name} repository`}
             >
               {project.name}
               <LinkIndicator restingPositionClassName={projectArrowClassName} />
-            </a>
+            </ExternalLink>
           </h3>
           <p className={bodyTextClassName}>{project.description}</p>
           {project.demoLink && (
             <p className="mt-4 text-sm leading-tight font-medium">
-              <a
+              <ExternalLink
                 className="inline-flex items-center gap-2"
                 data-project-demo-link=""
                 href={project.demoLink}
-                target="_blank"
-                rel="noreferrer noopener"
-                aria-label={`${project.name} live demo (opens in a new tab)`}
+
+                accessibleLabel={`Live Demo for ${project.name}`}
               >
                 <ChainLinkIcon />
                 Live Demo
-              </a>
+              </ExternalLink>
             </p>
           )}
           <TagList tags={project.tags} />

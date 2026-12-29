@@ -1,3 +1,4 @@
+import ExternalLink from "../components/ExternalLink";
 import LinkIndicator from "../components/LinkIndicator";
 import ProjectCard from "../components/ProjectCard";
 import StickySectionIdentifier from "../components/StickySectionIdentifier";
@@ -26,16 +27,15 @@ export default function Projects() {
         ))}
       </ul>
       <p className={featuredLinkTextClassName}>
-        <a
+        <ExternalLink
           href="https://github.com/Darshula?tab=repositories"
-          target="_blank"
-          rel="noreferrer noopener"
+
           className={groupedLinkClassName}
-          aria-label="View all projects on GitHub (opens in a new tab)"
+          accessibleLabel="View all projects on GitHub"
         >
           View All Projects on Github
           <LinkIndicator />
-        </a>
+        </ExternalLink>
       </p>
     </section>
   );

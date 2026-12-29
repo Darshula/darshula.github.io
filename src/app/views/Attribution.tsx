@@ -1,53 +1,23 @@
+import ExternalLink from "../components/ExternalLink";
+
 export default function Attribution() {
   return (
     <footer>
       <p className="text-sm tracking-tight !text-slate-500">
         Visual design inspired by{" "}
-        <a
-          href="https://brittanychiang.com"
-          target="_blank"
-          rel="noreferrer noopener"
-        >
+        <ExternalLink href="https://brittanychiang.com">
           Brittany Chiang
-          <span className="sr-only"> (opens in a new tab)</span>
-        </a>
+        </ExternalLink>
         . Built with{" "}
-        <a href="https://nextjs.org" target="_blank" rel="noreferrer noopener">
-          Next.js
-          <span className="sr-only"> (opens in a new tab)</span>
-        </a>{" "}
-        and{" "}
-        <a
-          href="https://tailwindcss.com"
-          target="_blank"
-          rel="noreferrer noopener"
-        >
-          Tailwind CSS
-          <span className="sr-only"> (opens in a new tab)</span>
-        </a>
+        <ExternalLink href="https://nextjs.org">Next.js</ExternalLink> and{" "}
+        <ExternalLink href="https://tailwindcss.com">Tailwind CSS</ExternalLink>
         , deployed on{" "}
-        <a href="https://vercel.com" target="_blank" rel="noreferrer noopener">
-          Vercel
-          <span className="sr-only"> (opens in a new tab)</span>
-        </a>{" "}
-        and{" "}
-        <a
-          href="https://pages.github.com"
-          target="_blank"
-          rel="noreferrer noopener"
-        >
+        <ExternalLink href="https://vercel.com">Vercel</ExternalLink> and{" "}
+        <ExternalLink href="https://pages.github.com">
           Github Pages
-          <span className="sr-only"> (opens in a new tab)</span>
-        </a>
+        </ExternalLink>
         . All text is set in the{" "}
-        <a
-          href="https://rsms.me/inter/"
-          target="_blank"
-          rel="noreferrer noopener"
-        >
-          Inter
-          <span className="sr-only"> (opens in a new tab)</span>
-        </a>{" "}
+        <ExternalLink href="https://rsms.me/inter/">Inter</ExternalLink>{" "}
         typeface.
       </p>
     </footer>

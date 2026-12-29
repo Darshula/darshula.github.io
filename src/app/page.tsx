@@ -11,7 +11,7 @@ export default function Home() {
       <GradientBack className="bg-slate-900" />
       <a
         href="#content"
-        className="absolute top-0 left-0 -translate-x-full rounded px-4 py-3 text-sm font-bold tracking-widest uppercase focus-visible:translate-x-0"
+        className="absolute top-0 left-0 z-110 -translate-x-full rounded bg-slate-900 px-4 py-3 text-sm font-bold tracking-widest uppercase focus-visible:translate-x-0"
       >
         Skip to Content
       </a>

@@ -95,6 +95,7 @@ function NavigationLink({ id, label, isActive }: NavigationLinkProps) {
       href={`#${id}`}
     >
       <span
+        aria-hidden="true"
         className={`${navigationIndicatorClassName} ${isActive ? "w-16 !bg-slate-200" : ""}`}
       />
       <span
