@@ -20,27 +20,25 @@ export default function About() {
       <StickySectionIdentifier section={aboutSection} />
       <div>
         <p className={paragraphSpacingClassName}>
-          I am a dedicated computer science student with a passion for creating
-          dynamic web applications that enhance user engagement and
-          accessibility. I thrive on the challenge of transforming complex ideas
-          into intuitive digital experiences, ensuring that technology serves as
-          a bridge between users and information.
+          Hi, I’m Tanmay. I’m a software engineer with a master’s in computer
+          science from Indiana University Bloomington. I like building
+          applications end to end, from figuring out how someone will use a
+          feature to designing the services that make it work.
         </p>
         <p className={paragraphSpacingClassName}>
-          Recently, I completed my Master of Science degree in Computer Science
-          at Indiana University Bloomington, where I focus on applied algorithms
-          and software development. My academic projects have allowed me to
-          explore various technologies, including building responsive web
-          applications and collaborating on innovative solutions that address
-          real-world challenges. I take pride in my ability to blend technical
-          skills with a user-centered approach to design.
+          For CareerSpeak, I led the team building a job preparation app,
+          working on both the React Native interface and the API gateway behind
+          it. My internships took me deeper into cloud and data engineering,
+          where I built data pipelines and deployed machine learning models on
+          AWS. I also enjoy the work that keeps a project easy to ship, like
+          setting up automated tests and deployments for LibrarySystem.
         </p>
         <p className={paragraphSpacingClassName}>
-          In my free time, I enjoy experimenting with new programming languages
-          and frameworks, constantly seeking to expand my skill set. I also have
-          a passion for photography, capturing moments in nature and urban
-          settings, which helps me appreciate the beauty of the world around me
-          and inspires my creative process in technology.
+          I work part time at IU Dining, where I use inventory and sales data to
+          help plan what to restock. Outside work, I contribute to GrimReader,
+          an open-source Android app, and run services on my own Linux server.
+          When I step away from the keyboard, I like taking my camera out around
+          town or into nature.
         </p>
         <p className={`mt-8 ${featuredLinkTextClassName}`}>
           <ExternalLink
