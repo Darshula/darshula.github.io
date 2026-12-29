@@ -1,0 +1,16 @@
+{
+  "name": "GrimReader",
+  "description": "An open-source Android client for Grimmory. Three merged upstream pull requests added Material You accents with improved contrast, animated navigation with Predictive Back and right-to-left support, and Material 3 loading and download indicators.",
+  "imageLink": "./GrimReader.png",
+  "link": "https://github.com/schmitzkr/grimreader",
+  "tags": [
+    "Kotlin",
+    "Android",
+    "Jetpack Compose",
+    "Material 3",
+    "Material You",
+    "Predictive Back",
+    "RTL Layouts",
+    "Open Source"
+  ]
+}

@@ -1,18 +1,19 @@
 {
   "name": "CareerSpeak",
-  "description": "CareerSpeak is a cross-platform web application that aims to provide an integrated solution for guidance in job placements. It provides grammar analysis on resumes, mock speech-based interviews, and job recommendations based on the relevant keywords extracted from the resume.",
+  "description": "A job preparation app for web, Android, and iOS that matches résumés to jobs, gives grammar feedback, and lets users practice interviews by voice. A four-person team built the app around an Express API gateway and Flask services running across 10 Docker containers. API response latency stayed below 200 ms under simulated load.",
   "imageLink": "https://raw.githubusercontent.com/CareerSpeak/CareerSpeak/main/images/devices.png",
-  "link": "https://github.com/CareerSpeak/CareerSpeak",
+  "link": "https://github.com/CareerSpeak",
   "tags": [
     "React Native",
-    "Node.JS",
-    "ExpressJS",
-    "Flask",
+    "Node.js",
+    "Express.js",
     "Python",
-    "Docker",
+    "Flask",
     "MySQL",
-    "REST APIs",
+    "Docker",
     "Microservices",
-    "Machine Learning"
+    "API Gateway",
+    "Speech-to-Text",
+    "WhisperAI"
   ]
 }

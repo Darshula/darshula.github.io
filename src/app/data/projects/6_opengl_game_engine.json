@@ -1,0 +1,17 @@
+{
+  "name": "OpenGL Game Engine",
+  "description": "A C++17 game engine that started from an OpenGL tutorial and grew into a cross-platform project. Its browser port runs on WebGL 2 using Emscripten and WebAssembly. CMake and CI/CD support Linux, Windows with MSVC and MinGW, and web builds.",
+  "imageLink": "./OpenGLGameEngine.png",
+  "link": "https://github.com/Darshula/OpenGLGameEngine",
+  "demoLink": "https://tanmay.pfolio.dev/OpenGLGameEngine",
+  "tags": [
+    "C++17",
+    "OpenGL",
+    "GLSL",
+    "WebGL 2",
+    "WebAssembly",
+    "Emscripten",
+    "CMake",
+    "CI/CD"
+  ]
+}

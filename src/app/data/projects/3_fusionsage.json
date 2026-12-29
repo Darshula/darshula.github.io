@@ -1,18 +1,17 @@
 {
   "name": "FusionSage",
-  "description": "Retrieval-Augmented Generation system using website, PDF, and database sources.",
+  "description": "A question-answering system that draws on more than 1,000 web and PDF documents as well as SQL data. Combining Pinecone vector search with Cassandra keyword search improved retrieval accuracy by more than 45% in evaluation. The system supported 200 concurrent users in load tests.",
   "imageLink": "https://raw.githubusercontent.com/Darshula/FusionSage/main/images/page.jpeg",
   "link": "https://github.com/Darshula/FusionSage",
   "tags": [
-    "Retrieval Augmented Generation",
-    "Text to SQL",
-    "Langchain",
-    "Large Language Model",
-    "GPT 3.5 turbo",
-    "Pinecone",
-    "CassandraDB",
     "Python",
-    "Beautifulsoup4",
+    "LangChain",
+    "OpenAI API",
+    "RAG",
+    "Hybrid Search",
+    "Pinecone",
+    "Apache Cassandra",
+    "Text-to-SQL",
     "Streamlit"
   ]
 }

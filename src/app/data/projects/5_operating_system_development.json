@@ -1,0 +1,16 @@
+{
+  "name": "BareOS Operating System",
+  "description": "A lightweight operating system for RISC-V developed across ten coursework milestones. It boots to a shell, schedules threads, and manages memory. The kernel also provides system calls, UART drivers, and an in-memory filesystem.",
+  "imageLink": "./BareOS.png",
+  "link": "https://github.com/Darshula/Operating-System-Development",
+  "tags": [
+    "C",
+    "RISC-V Assembly",
+    "Kernel Development",
+    "Thread Scheduling",
+    "Synchronization",
+    "Memory Management",
+    "Filesystem Design",
+    "QEMU"
+  ]
+}

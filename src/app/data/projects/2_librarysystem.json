@@ -1,19 +1,17 @@
 {
   "name": "LibrarySystem",
-  "description": "Library management in Spring using Thymeleaf and SQLite. Containerized and deployed on Render.com.",
+  "description": "A library management app built with Spring Boot and SQLite for a course project organized around client requirements. Jira tracked those requirements and the work planned for each Agile sprint. GitHub Actions runs Maven tests, publishes Docker images, and triggers deployment to Render.",
   "imageLink": "https://raw.githubusercontent.com/Darshula/LibrarySystem/main/images/page.png",
   "link": "https://github.com/Darshula/LibrarySystem",
   "demoLink": "https://librarysystem-3qkm.onrender.com/",
   "tags": [
-    "Java",
-    "SpringBoot",
-    "ThymeLeaf",
-    "Docker",
+    "Java 17",
+    "Spring Boot",
+    "Spring Data JPA",
+    "Thymeleaf",
     "SQLite",
-    "Java Persistence API",
-    "Bootstrap CSS",
-    "HTML/CSS",
     "Jira",
-    "Agile Methodology"
+    "Docker",
+    "GitHub Actions"
   ]
 }
