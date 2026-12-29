@@ -28,8 +28,6 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v7.0.1
       - name: Download and extract release artifact
         env:
           GH_TOKEN: ${{ github.token }}
@@ -37,7 +35,7 @@ jobs:
         run: |
           archive_name="${GITHUB_REPOSITORY##*/}-${RELEASE_TAG}.zip"
           mkdir ./release-artifact ./gh-pages-site
-          gh release download "$RELEASE_TAG" --pattern "$archive_name" --dir ./release-artifact
+          gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --pattern "$archive_name" --dir ./release-artifact
           unzip -q "./release-artifact/${archive_name}" -d ./gh-pages-site
       - name: Upload release artifact to Pages
         uses: actions/upload-pages-artifact@v5.0.1
